@@ -1,0 +1,43 @@
+/* src/components/sections/pricing/pricing-sweep.css
+ *
+ * Phase 07 — Pricing: Compound tier top-edge sweep (believability-audit-v2.md
+ * P1-6). Platinum (not aurum) sheen echoing Hero's .hero-tile-sweep
+ * (phase-03), giving the featured tier's already-aurum top border
+ * (Decision D4 — the P0-1 exception) one moment of life without adding a
+ * second gold accent. Pure CSS per the motion-engine split (infinite loops
+ * = CSS, never Framer Motion or GSAP).
+ *
+ * Scoped to this component (imported only by PricingTierCard.tsx) rather
+ * than appended to src/app/globals.css — globals.css is owned by a
+ * concurrent phase-07 agent this phase; this file keeps the class +
+ * keyframes disjoint from that shared file per the boss's file-ownership
+ * split. Flagged to boss: RETURN for optional merge into globals.css later
+ * if the team wants every bespoke animation centralized there.
+ */
+.pricing-featured-sweep {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(233, 228, 216, 0.9), transparent);
+  animation: pricingSweep 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pricingSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-featured-sweep {
+    animation: none;
+    opacity: 0;
+  }
+}

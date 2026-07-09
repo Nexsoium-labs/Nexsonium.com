@@ -1,19 +1,23 @@
 // src/app/pricing/page.tsx
 import type { Metadata } from "next";
-import { PageStub } from "@/components/chrome/PageStub";
+import { PricingHero } from "@/components/sections/pricing/PricingHero";
+import { PricingTiers } from "@/components/sections/pricing/PricingTiers";
+import { ComparisonTable } from "@/components/sections/pricing/ComparisonTable";
+import { FaqAccordion } from "@/components/sections/pricing/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Pricing — Nexsonium",
+  title: "Pricing — NEXSONIUM",
+  description:
+    "You pay for completed workflow runs — verified, audited, and correct. Pilots start in 30 days.",
 };
 
 export default function PricingPage() {
   return (
-    <PageStub
-      index="Nx"
-      eyebrow="PRICING"
-      h1="Priced on work, not seats."
-      sub="You pay for completed workflow runs — verified, audited, and correct. Pilots start in 30 days."
-      phaseNote="Phase 07 builds the full Pricing page (Element/Compound/Reactor tier cards, believability-audit-v2 P0-1 fix, spring FAQ accordion)."
-    />
+    <>
+      <PricingHero />
+      <PricingTiers />
+      <ComparisonTable />
+      <FaqAccordion />
+    </>
   );
 }

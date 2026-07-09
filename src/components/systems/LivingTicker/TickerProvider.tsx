@@ -1,22 +1,18 @@
 // src/components/systems/LivingTicker/TickerProvider.tsx
 //
-// One interval, owned once at the root layout. Cycles TICKER_EVENTS on a
-// 3.4s beat (matches the locked export's Hero motion comment: "ticker
-// events slide+fade every 3.4s"). Pauses via the Page Visibility API so a
-// backgrounded tab doesn't burn cycles or desync from a re-focused tab.
+// One interval, owned once at the root layout. Drives the context from the
+// phase-03 createTickerStream() engine (template-composed, no-repeat-within-5min,
+// ledger-collision-guarded — see src/data/ticker-events.ts). Cadence 3.4s
+// (matches the locked export's "ticker events slide+fade every 3.4s"); 5.2s
+// under reduced motion. Pauses via the Page Visibility API so a backgrounded
+// tab doesn't burn cycles.
 //
-// Reduced motion does NOT stop the rotation (the ticker is live data, not
-// decoration) — it only tells consumers (NavTicker) to swap text instantly
-// instead of animating the swap; that gating lives in NavTicker, not here.
-//
-// DEVIATION FROM PLAN (flagged to boss): the plan's TickerContextValue
-// typed `currentEvent` as the raw TickerEvent object. Phase-02's LOCKED
-// integration contract requires useTicker() to return
-// `{ currentEvent: string; index: number }` (a plain string) because
-// phase-03 consumers destructure `const { currentEvent } = useTicker()`
-// and render it directly. This provider now formats the event to a string
-// (via formatTickerEvent) before putting it on the context, so the public
-// contract matches the LOCKED shape exactly.
+// PUBLIC CONTRACT (LOCKED, phase-02): useTicker() returns
+// `{ currentEvent: string; index: number }`. phase-03 consumers destructure
+// `const { currentEvent } = useTicker()`. `index` is a monotonic counter used by
+// NavTicker as the stable AnimatePresence key. The stream's first emission is the
+// deterministic seed[0], so SSR and first client render agree (no hydration
+// mismatch) even though later emissions are randomised.
 
 "use client";
 
@@ -24,13 +20,12 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
 } from "react";
-import { TICKER_EVENTS, formatTickerEvent } from "@/data/ticker-events";
-
-const TICK_MS = 3400;
+import { createTickerStream } from "@/data/ticker-events";
 
 interface TickerContextValue {
   currentEvent: string;
@@ -52,30 +47,39 @@ interface TickerProviderProps {
 }
 
 export function TickerProvider({ children }: TickerProviderProps) {
-  const [index, setIndex] = useState(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const stream = useMemo(() => createTickerStream(), []);
+  const streamRef = useRef(stream);
+  // First emission = seed[0] (deterministic) → SSR/hydration agree.
+  const [state, setState] = useState<TickerContextValue>(() => ({
+    currentEvent: stream.next(),
+    index: 0,
+  }));
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const period = reduced ? 5200 : 3400; // export cadence 3400ms
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+
     const start = () => {
-      if (intervalRef.current) return;
-      intervalRef.current = setInterval(() => {
-        setIndex((i) => (i + 1) % TICKER_EVENTS.length);
-      }, TICK_MS);
+      if (intervalId) return;
+      intervalId = setInterval(() => {
+        setState((prev) => ({
+          currentEvent: streamRef.current.next(),
+          index: prev.index + 1,
+        }));
+      }, period);
     };
 
     const stop = () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
       }
     };
 
     const onVisibilityChange = () => {
-      if (document.hidden) {
-        stop();
-      } else {
-        start();
-      }
+      if (document.hidden) stop();
+      else start();
     };
 
     if (!document.hidden) start();
@@ -87,13 +91,7 @@ export function TickerProvider({ children }: TickerProviderProps) {
     };
   }, []);
 
-  // Safe: index is always produced by `% TICKER_EVENTS.length`, so this
-  // indexed access is in-bounds even under noUncheckedIndexedAccess.
-  const currentEvent = formatTickerEvent(TICKER_EVENTS[index % TICKER_EVENTS.length]!);
-
   return (
-    <TickerContext.Provider value={{ currentEvent, index }}>
-      {children}
-    </TickerContext.Provider>
+    <TickerContext.Provider value={state}>{children}</TickerContext.Provider>
   );
 }

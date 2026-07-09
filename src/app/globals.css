@@ -282,3 +282,194 @@
     animation: none;
   }
 }
+
+/* =====================================================================
+   PHASE 03 — HOME HERO
+   Appended after the phase-01 theme layer; adds nothing to @theme.
+   ===================================================================== */
+
+/* ===== Hero H1 — LCP element, pure-CSS reveal ===== */
+/* Plays on first paint without waiting for hydration (risk-5 mitigation).
+   Line boxes overflow:hidden with reserved height → no CLS. Non-JS users
+   still see the text (CSS-only). */
+.hero-h1 {
+  margin: 0 0 32px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 92px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--color-paper);
+  text-wrap: balance;
+}
+.hero-h1 em {
+  font-style: italic;
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+}
+.hero-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Mobile default: opacity-only, 200ms, plays on first paint (protects LCP). */
+.hero-line-inner {
+  opacity: 0;
+  animation: heroFade 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-line:nth-child(1) .hero-line-inner {
+  animation-delay: 0ms;
+}
+.hero-line:nth-child(2) .hero-line-inner {
+  animation-delay: 0ms;
+}
+@keyframes heroFade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Desktop: masked per-line reveal, 900ms, 80ms stagger. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-line-inner {
+    opacity: 1;
+    transform: translateY(115%);
+    animation: heroLine 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-line:nth-child(1) .hero-line-inner {
+    animation-delay: 0ms;
+  }
+  .hero-line:nth-child(2) .hero-line-inner {
+    animation-delay: 80ms;
+  }
+  @keyframes heroLine {
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Reduced-motion: opacity-only, no transform, any width. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-inner {
+    transform: none;
+    opacity: 0;
+    animation: heroFade 200ms linear both;
+  }
+}
+
+/* ===== Hero CTAs ===== */
+.hero-cta-primary,
+.hero-cta-ghost {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  padding: 16px 32px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition:
+    background 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-cta-primary {
+  background: var(--color-paper);
+  color: var(--color-ink-1);
+}
+.hero-cta-primary:hover {
+  background: var(--color-aurum);
+  color: var(--color-ink-1);
+}
+.hero-cta-ghost {
+  border: 1px solid var(--color-hairline);
+  color: var(--color-paper-dim);
+}
+.hero-cta-ghost:hover {
+  border-color: var(--color-hairline-strong);
+  color: var(--color-paper);
+}
+.hero-cta-primary:focus-visible,
+.hero-cta-ghost:focus-visible {
+  outline: 1px solid var(--color-aurum);
+  outline-offset: 2px;
+}
+
+/* ===== Nx tile + platinum top-edge sweep ===== */
+.hero-tile {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+.hero-tile-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(233, 228, 216, 0.5),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: heroSweep 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+@keyframes heroSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(260%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-tile-sweep {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.hero-particles {
+  z-index: 0;
+}
+
+/* ===== Living-ticker signal dot (tokens §1 signal, §6 heartbeat) ===== */
+.ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-signal);
+  box-shadow: 0 0 8px rgba(70, 194, 136, 0.6);
+  animation: tickerPulse 2.4s ease-in-out infinite;
+}
+@keyframes tickerPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-dot {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  .ticker-rate {
+    display: none;
+  }
+}
+
+/* ===== Logo wall — brighten to paper on hover ===== */
+.logo-cell:hover svg text {
+  fill: var(--color-paper);
+  transition: fill 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}

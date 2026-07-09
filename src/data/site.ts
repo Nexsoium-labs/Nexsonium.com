@@ -117,3 +117,21 @@ export const ENTITY = {
     "Registered office address — pending legal, to be supplied before go-live",
   cin: "CIN — pending legal (format U74999KA2022PTC000000)",
 } as const;
+
+/**
+ * Named route-path registry (phase-03). Added here — phase-02 only shipped
+ * NAV_LINKS / NAV_CTA / FOOTER_COLUMNS — so hero (and later) components can
+ * reference `routes.demo` / `routes.platform` by name instead of scattering
+ * string literals. Slugs mirror the LOCKED linkmap.md set (same values as
+ * NAV_CTA.href = "/demo" and NAV_LINKS "/platform").
+ */
+export const routes = {
+  demo: "/demo",
+  platform: "/platform",
+  solutions: "/solutions",
+  customers: "/customers",
+  security: "/security",
+  pricing: "/pricing",
+  company: "/company",
+  blog: "/blog",
+} as const;
