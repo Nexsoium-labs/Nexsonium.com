@@ -1,15 +1,20 @@
 // src/app/page.tsx
 //
 // Home route. Stays a Server Component (metadata export + no "use client"):
-// Hero and LogoWall are client islands imported below; the below-fold sections
-// are built in phases 04–05, kept here as labelled stubs so the page is coherent
-// and crawl-links.mjs stays green.
+// Hero and LogoWall are client islands imported below. Phase 04 built the
+// pinned film + dashboard; phase 05 completes the page with the paper
+// case-study band, at-scale metrics, trust strip, and closing CTA — Home
+// is code-complete as of phase 05.
 
 import type { Metadata } from "next";
 import Hero from "@/components/sections/home/Hero";
 import LogoWall from "@/components/sections/home/LogoWall";
 import ScrollFilmMount from "@/components/systems/ScrollFilmMount";
 import DashboardInGlass from "@/components/systems/DashboardInGlass";
+import { ProblemInterlude } from "@/components/sections/home/ProblemInterlude";
+import { ProofMetrics } from "@/components/sections/home/ProofMetrics";
+import { SecurityStrip } from "@/components/sections/home/SecurityStrip";
+import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
 
 export const metadata: Metadata = {
   title: "Nexsonium — The element of autonomous operations",
@@ -27,12 +32,12 @@ export default function HomePage() {
       {/* Live operations ledger — product in glass (phase-04) */}
       <DashboardInGlass />
 
-      {/* Below-fold — built in phase 05. Stub keeps the page coherent. */}
-      <section
-        aria-label="In Production"
-        data-stub="phase-05"
-        style={{ minHeight: "60vh", borderTop: "1px solid var(--color-hairline)" }}
-      />
+      {/* Below-fold — phase 05: paper case-study band, at-scale metrics,
+          trust strip, closing CTA. Home is code-complete after this. */}
+      <ProblemInterlude />
+      <ProofMetrics />
+      <SecurityStrip />
+      <ClosingCTA />
     </>
   );
 }
