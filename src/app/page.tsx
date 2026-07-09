@@ -8,6 +8,8 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/home/Hero";
 import LogoWall from "@/components/sections/home/LogoWall";
+import ScrollFilmMount from "@/components/systems/ScrollFilmMount";
+import DashboardInGlass from "@/components/systems/DashboardInGlass";
 
 export const metadata: Metadata = {
   title: "Nexsonium — The element of autonomous operations",
@@ -19,12 +21,13 @@ export default function HomePage() {
       <Hero />
       <LogoWall />
 
-      {/* Below-fold — built in phases 04–05. Stubs keep the page coherent. */}
-      <section
-        aria-label="The Platform"
-        data-stub="phase-04"
-        style={{ minHeight: "60vh", borderTop: "1px solid var(--color-hairline)" }}
-      />
+      {/* Section 01 — THE PLATFORM: pinned 4-chapter film (phase-04) */}
+      <ScrollFilmMount />
+
+      {/* Live operations ledger — product in glass (phase-04) */}
+      <DashboardInGlass />
+
+      {/* Below-fold — built in phase 05. Stub keeps the page coherent. */}
       <section
         aria-label="In Production"
         data-stub="phase-05"
