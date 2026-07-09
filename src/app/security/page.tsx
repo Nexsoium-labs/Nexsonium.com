@@ -5,11 +5,9 @@ import { FourPillars } from '@/components/sections/security/FourPillars';
 import { Certifications } from '@/components/sections/security/Certifications';
 import { Disclosure } from '@/components/sections/security/Disclosure';
 import { WhitepaperCTA } from '@/components/sections/security/WhitepaperCTA';
+import { createMetadata, ROUTE_SEO } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Security — Nexsonium',
-  description: 'We don’t ask you to trust agents. We give you the ledger that makes trust unnecessary.',
-};
+export const metadata: Metadata = createMetadata('/security', ROUTE_SEO['/security']);
 
 export default function SecurityPage() {
   return (

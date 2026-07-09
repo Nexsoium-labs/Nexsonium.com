@@ -71,7 +71,7 @@ export default function ScenarioDemo() {
   // Reduced motion: static terminal diagram with the full ledger visible; no player.
   if (reduced) {
     return (
-      <div ref={rootRef}>
+      <div ref={rootRef} data-simulation="true">
         <Stage
           eyebrow={EYEBROW}
           scenarios={scenarios}
@@ -85,7 +85,7 @@ export default function ScenarioDemo() {
   }
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} data-simulation="true">
       <Stage
         eyebrow={EYEBROW}
         scenarios={scenarios}

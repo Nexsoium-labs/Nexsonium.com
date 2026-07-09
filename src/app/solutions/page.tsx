@@ -8,12 +8,9 @@ import type { Metadata } from 'next';
 import { SolutionsIndexHeader } from '@/components/sections/solutions/SolutionsIndexHeader';
 import { SolutionsGrid } from '@/components/sections/solutions/SolutionsGrid';
 import { SolutionsIndexCTA } from '@/components/sections/solutions/SolutionsIndexCTA';
+import { createMetadata, ROUTE_SEO } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Solutions — Nexsonium',
-  description:
-    'Nx runs the same autonomous core across five operating functions — reconciliation to claims triage, each with its own systems, approval gates, and evidence trail.',
-};
+export const metadata: Metadata = createMetadata('/solutions', ROUTE_SEO['/solutions']);
 
 export default function SolutionsIndexPage() {
   return (

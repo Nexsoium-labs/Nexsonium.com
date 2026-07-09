@@ -14,11 +14,13 @@ import Link from 'next/link';
 import { AtmosphereGlow } from '@/components/chrome/AtmosphereGlow';
 import { LostAgentDot } from '@/components/systems/LostAgentDot';
 import { UndiscoveredElementTile } from '@/components/sections/notfound/UndiscoveredElementTile';
+import { createMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createMetadata('/404', {
   title: 'Undiscovered element — Nexsonium',
-  robots: { index: false, follow: false },
-};
+  description: 'This page isn’t on the table. The navigation above is — or start from the beginning.',
+  noIndex: true,
+});
 
 export default function NotFound() {
   return (

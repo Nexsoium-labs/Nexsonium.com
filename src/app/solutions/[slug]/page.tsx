@@ -10,6 +10,7 @@ import { SolutionHeader } from '@/components/sections/solutions/SolutionHeader';
 import { WorkflowPillars } from '@/components/sections/solutions/WorkflowPillars';
 import { ProofBand } from '@/components/sections/solutions/ProofBand';
 import { SolutionCTA } from '@/components/sections/solutions/SolutionCTA';
+import { createMetadata } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,10 +30,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const solution = getSolution(slug);
   if (!solution) return {};
-  return {
+  return createMetadata(`/solutions/${slug}`, {
     title: `${solution.name} — Nexsonium`,
     description: solution.sub,
-  };
+  });
 }
 
 export default async function SolutionPage({ params }: PageProps) {

@@ -13,6 +13,7 @@ import { PullQuote } from '@/components/sections/case-study/PullQuote';
 import { NumbersGrid } from '@/components/sections/case-study/NumbersGrid';
 import { MoreCases } from '@/components/sections/case-study/MoreCases';
 import { CaseCTA } from '@/components/sections/case-study/CaseCTA';
+import { createMetadata } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -32,10 +33,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) return {};
-  return {
+  return createMetadata(`/customers/${slug}`, {
     title: `${caseStudy.title} — Nexsonium`,
     description: caseStudy.standfirst,
-  };
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {

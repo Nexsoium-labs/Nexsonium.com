@@ -7,11 +7,9 @@ import { InvestorWall } from '@/components/sections/company/InvestorWall';
 import { PrinciplesGrid } from '@/components/sections/company/PrinciplesGrid';
 import { EntityStrip } from '@/components/sections/company/EntityStrip';
 import { CompanyCTA } from '@/components/sections/company/CompanyCTA';
+import { createMetadata, ROUTE_SEO } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Company — Nexsonium',
-  description: 'Operations is a solved problem. Almost. The manifesto behind Nexsonium.',
-};
+export const metadata: Metadata = createMetadata('/company', ROUTE_SEO['/company']);
 
 export default function CompanyPage() {
   return (

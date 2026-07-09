@@ -35,6 +35,11 @@ next-env.d.ts
 /.cache/
 # Playwright MCP scratch (snapshots, console logs) from boss visual-QA runs
 /.playwright-mcp/
+# phase-10 QA screenshots — regenerable local artifacts (aurum-sweep + boss
+# verify runs write PNGs into subdirs of design/reports/qa/), not the locked
+# design/reference/ baseline. Ignore the whole qa/ tree; the sibling
+# design/reports/*.md checklist docs are still tracked.
+design/reports/qa/
 # NOTE: we DO NOT install a browser into the repo; `npx playwright install`
 # writes to the user cache, not here — nothing to ignore for that.
 

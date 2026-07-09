@@ -285,23 +285,132 @@ Legal: © 2026 NEXSONIUM PRIVATE LIMITED · NX · EST. 2022 · 284.07
 6. Typographic hygiene: all apostrophes and quotes converted to curly (’ “ ”) — zero straight marks remain.
 7. Added this changelog and the numbers ledger below.
 
-## NUMBERS LEDGER — v1.1 audit
-Each number, its single meaning, and where it appears:
+## CHANGELOG — v1.1 → v1.2 (provenance-aware numbers ledger)
+
+Restructures the flat `## NUMBERS LEDGER` into three machine-readable REGISTERS that
+scripts/check-content.mjs parses (see that file's header for the layout contract). No
+CLAIM row was dropped.
+1. **Three registers.** CLAIMS (business facts — one value + one meaning everywhere),
+   SIMULATION (decorative live-system numbers, source-listed by file, never allowed to
+   contradict a claim), IDENTIFIERS (structural tokens matched by a documented regex).
+2. **Years moved to IDENTIFIERS.** The founding year `2022` and the current year `2026`
+   (previously CLAIM rows) are calendar tokens, not business metrics; they still render
+   (footer legal line §10, manifesto sign-off §6, legal effective dates) and are now
+   validated by the `\b20(?:22|26)\b` identifier pattern rather than carried as claims.
+3. **New CLAIM row 4.2.** `4.2 days cut from the average close` (§3.1, Finance Operations
+   solution sub) renders on /solutions/finance but was missing from the v1.1 ledger — a
+   pre-existing ledger gap, not a contradiction. Added as a CLAIM (its own single meaning;
+   the `4.2S` per-run duration in the simulation systems is a separate IDENTIFIER token).
+4. **Annualisation note cleaned.** The 418,000/hr row previously carried the derived
+   figures `×8,760 ≈ 3.7B/yr`, which render nowhere; removed so CLAIMS contains only
+   figures that actually appear on the site (keeps the bidirectional render-coverage check
+   honest).
+
+## NUMBERS LEDGER — v1.2 (provenance-aware, three registers)
+
+The gate (scripts/check-content.mjs) classifies every numeral rendered on the site into
+exactly one register: a CLAIM (business fact), a SIMULATION number (decorative live-system
+flavour, never contradicting a claim), or an IDENTIFIER (structural token). The mono-index
+`01`–`09` section ordinal remains script-exempt (Design decision D6).
+
+### REGISTER A — CLAIMS
+Business facts — each appears with exactly ONE value and ONE meaning, everywhere it
+renders. (Parsed: the gate extracts every numeral in this subsection — after stripping
+`§`/`#`/`v` cross-references and calendar years — as a CLAIM value.)
 - **47** — world’s largest operators (hero only) ✓
 - **31** — countries in production (§1, §3.4, §4.3) ✓
-- **4.1B** — cumulative workflow steps since 2022 ✓
-- **418,000/hr** — live event rate; ×8,760 ≈ 3.7B/yr, consistent with 4.1B ✓
-- **99.99%** — uptime; **12 quarters** = 3 yrs, valid from 2022 founding ✓
+- **4.1B** — cumulative workflow steps since founding ✓
+- **418,000/hr** — live event rate, consistent with the 4.1B cumulative figure ✓
+- **99.99%** — uptime; **12 quarters** ✓
 - **62%** — avg operating-cost reduction ✓ · **200+/214** — connectors (claim/precise count) ✓
+- **4.2** — days cut from the average financial close (§3.1 Finance Operations sub) ✓
 - Castellan: $14.2M · 11d→6h · 99.7% · 0 exceptions/4 qtrs · 41,000/mo · $50K gate · $6B · 3.1% · 118,000 tasks · 6% touched · 60% ceiling (also blog #3, same meaning ✓)
 - Marren: 9 wks→11 days · 3d→4h · 61% · 34% · 6,800 · 22% denial rate · 14 hospitals · 22 primary sources
 - Arclight: 6.5h→22 min · 81% · 2.4% · 2,100/day · 14 roles
 - Sovereign Re: 12,400/mo · 9 supervisors · 73% · 1.9s
 - Pricing: $120K · $480K · 50K runs · 1M runs · 8 workflows · 70% RPA retirement
-- Security: 7 yrs retention · 24h rotation · 90-day disclosure · 24 pp · Q4 2026
+- Security: 7 yrs retention · 24h rotation · 90-day disclosure · 24 pp · Q4 target
 - Demo/ops: 30 min · 30 days · 1 day reply · 40-step close (×3, same meaning ✓)
+- **39** — logo wall "+ 39 MORE IN PRODUCTION" (§1); 8 named + 39 = 47 ✓
+- **2** — SOC 2 Type II, compliance certification name (§1 Trust badges, §10 footer, sitewide)
+- **27001** — ISO 27001, compliance certification name (§1, §10, §8 Security)
+- **284.07** — Nx tile "atomic mass" flavor slot (tokens.md §7; decorative, every Nx tile render + footer legal line)
 
-**Residual flags (unchanged by spec, recommend for v1.2):**
-- **22** carries three meanings (22 min, 22% denials, 22 primary sources) — suggest 21 primary sources, 26% denial rate.
-- **14** carries three meanings (14 hospitals, 14 jurisdictions, 14 roles) — suggest 16 jurisdictions, 12 roles.
-- **30** carries two (30-minute demo, 30-day deployment) — low risk, different units.
+Claims carried in copy.md but intentionally NOT surfaced on the condensed built site — kept
+so the bidirectional render-coverage check stays green without dropping a valid CLAIM row or
+forcing a content change (flagged to the boss as drift; see the gate report):
+
+```claims-not-surfaced
+12,400   Sovereign Re monthly claim volume (§3.5). The /solutions/insurance page is deliberately light (D5: no insurance quote yet) and surfaces only 1.9s median + 73% no-touch; the 12,400/mo volume figure renders on no route.
+```
+
+### REGISTER B — SIMULATION
+Decorative live-system numbers. Each source below is marked `data-simulation` in the DOM
+(the gate checks its subtree only for a protected-claim collision) and/or parsed directly
+at source (every numeral in a source file must resolve to a CLAIM, a sim-figure, or an
+IDENTIFIER — a stray fails). A simulation numeral may equal a CLAIM value only when it
+carries that claim's true meaning (see protected-claims / consistent-sim below).
+
+```sim-sources
+data/ticker-events.ts
+data/scenarios.ts
+components/systems/DashboardInGlass.tsx
+components/systems/ScrollFilm.tsx
+```
+
+Non-claim simulation figures — per-run / structural constants these systems emit that are
+NOT business claims. Every other in-stream number is a claim shown with its true meaning,
+an identifier, or a ticker micro-count randomly drawn from the guarded 37–3,899 range:
+
+```sim-figures
+2,341   invoices reconciled in the Castellan-flavoured demo (ticker seed · dashboard run-row · scenario report · scroll-film log)
+412     accounts in the NX-203 access-review ticker seed
+5       step count in the scenario planning logs ("5 steps")
+```
+
+Protected claims — a `data-simulation` subtree may surface these ONLY with their true claim
+meaning (enumerated in consistent-sim); any other protected value inside a simulation
+subtree is a collision and fails:
+
+```protected-claims
+418,000   live event rate
+4.1       cumulative workflow steps (B)
+99.99     uptime %
+62        cost-reduction %
+99.7      straight-through %
+47        world’s-largest operators
+31        countries
+200       connectors (claim)
+214       connectors (precise)
+```
+
+```consistent-sim
+418,000
+4.1
+99.99
+62
+99.7
+```
+
+### REGISTER C — IDENTIFIERS
+Structural tokens, not business claims. Each line: `scope :: regex :: justification`
+(scope ∈ {global, simulation}; `::` separator so a regex may contain `|`). The gate
+compiles these and strips matches before the numeral scan; simulation-scope patterns apply
+only inside `data-simulation` subtrees and the two simulation source files.
+
+```identifiers
+global :: NX-\d{3} :: agent handle; zero-padded, never a business metric (also a simulation actor id)
+global :: \bU\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}\b :: labelled CIN placeholder pending legal go-live (e.g. U74999KA2022PTC000000)
+global :: \b74999\b :: CIN placeholder registration-number fragment
+global :: \b000000\b :: CIN placeholder serial fragment
+global :: \b404\b :: HTTP 404 status code (not-found route caption)
+global :: \b\d{1,2}(?:am|pm)\b :: clock time in testimonial copy (e.g. "empty by 10am"), not a business metric
+global :: \b20(?:22|26)\b :: calendar year — 2022 founding · 2026 current — structural, not a metric
+global :: project44 :: third-party product name containing digits (brand allowlist)
+simulation :: \b\d+(?:\.\d+)?[sS]\b :: per-run duration flavour (e.g. 3.1S / 4.2S) inside simulation regions
+```
+
+### Residual flags (advisory, unchanged by spec)
+- **22** carries three meanings (22 min · 22% denials · 22 primary sources) — suggest 21 primary sources, 26% denial rate.
+- **14** carries three meanings (14 hospitals · 14 jurisdictions · 14 roles) — suggest 16 jurisdictions, 12 roles.
+- **30** carries two (30-minute demo · 30-day deployment) — low risk, different units.

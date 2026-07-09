@@ -10,11 +10,9 @@ import { SecurityPillar } from "@/components/sections/platform/SecurityPillar";
 import { DemoPanel } from "@/components/sections/platform/DemoPanel";
 import { VERIFICATION } from "@/data/platform";
 import ScenarioDemo from "@/components/systems/ScenarioDemo";
+import { createMetadata, ROUTE_SEO } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Platform — Nexsonium",
-  description: "One platform, from plan to proof. Agents plan, reason, act, and produce audit-ready evidence across every system you run.",
-};
+export const metadata: Metadata = createMetadata("/platform", ROUTE_SEO["/platform"]);
 
 export default function PlatformPage() {
   return (

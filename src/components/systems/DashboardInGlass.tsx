@@ -82,6 +82,7 @@ function MetricCell({ metric, run }: { metric: Metric; run: boolean }) {
   return (
     <div style={{ padding: "18px 20px", borderRight: `1px solid ${HAIRLINE}`, borderBottom: `1px solid ${HAIRLINE}` }}>
       <p
+        data-count={metric.value}
         style={{
           margin: "0 0 8px",
           fontFamily: SERIF,
@@ -167,6 +168,7 @@ export default function DashboardInGlass() {
     <section
       ref={sectionRef}
       aria-label="Live operations ledger"
+      data-simulation="true"
       style={{ borderTop: `1px solid ${HAIRLINE}`, padding: "140px 0", background: INK_0, overflow: "hidden" }}
     >
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px" }}>

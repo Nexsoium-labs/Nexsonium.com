@@ -9,12 +9,9 @@ import { CustomersHeader } from '@/components/sections/customers/CustomersHeader
 import { CaseStudyFilter } from '@/components/sections/customers/CaseStudyFilter';
 import LogoWall from '@/components/sections/home/LogoWall';
 import { CustomersCTA } from '@/components/sections/customers/CustomersCTA';
+import { createMetadata, ROUTE_SEO } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Customers — Nexsonium',
-  description:
-    'Forty-seven of the world’s largest operators run Nexsonium agents against real workflows, real systems, real audits — 31 countries, zero sandboxes.',
-};
+export const metadata: Metadata = createMetadata('/customers', ROUTE_SEO['/customers']);
 
 export default function CustomersPage() {
   return (

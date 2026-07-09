@@ -5,6 +5,7 @@ import { BLOG_POSTS, getBlogPost } from '@/data/blog';
 import { EssayHeader } from '@/components/sections/blog/EssayHeader';
 import { EssayBody } from '@/components/sections/blog/EssayBody';
 import { MoreEssays } from '@/components/sections/blog/MoreEssays';
+import { BLOG_META, createMetadata, type BlogSlug } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -18,12 +19,9 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPost(slug);
-  if (!post) return {};
-  return {
-    title: `${post.title} — Nexsonium Journal`,
-    description: post.intro,
-  };
+  const meta = BLOG_META[slug as BlogSlug];
+  if (!meta) return {};
+  return createMetadata(`/blog/${slug}`, meta);
 }
 
 export default async function BlogPostPage({ params }: PageProps) {

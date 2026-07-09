@@ -3,12 +3,9 @@ import type { Metadata } from "next";
 import { AtmosphereGlow } from "@/components/chrome/AtmosphereGlow";
 import { DemoPitch } from "@/components/sections/demo/DemoPitch";
 import { DemoForm } from "@/components/sections/demo/DemoForm";
+import { createMetadata, ROUTE_SEO } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Request a demo — NEXSONIUM",
-  description:
-    "Thirty minutes, your systems, a real task. Watch Nx plan it, execute it, and hand you the evidence trail.",
-};
+export const metadata: Metadata = createMetadata("/demo", ROUTE_SEO["/demo"]);
 
 export default function DemoPage() {
   return (

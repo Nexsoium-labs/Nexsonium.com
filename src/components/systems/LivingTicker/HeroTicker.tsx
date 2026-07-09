@@ -29,6 +29,7 @@ export default function HeroTicker() {
       {!docked && (
         <m.div
           key="hero-ticker"
+          data-simulation="true"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}

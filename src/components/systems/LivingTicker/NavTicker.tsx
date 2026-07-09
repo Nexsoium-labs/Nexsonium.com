@@ -29,6 +29,7 @@ export function NavTicker() {
       {docked && (
         <m.div
           key="nav-ticker"
+          data-simulation="true"
           initial={{ opacity: 0, x: 16, width: 0 }}
           animate={{ opacity: 1, x: 0, width: "auto" }}
           exit={{ opacity: 0, x: 16, width: 0 }}

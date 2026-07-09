@@ -55,4 +55,18 @@ export const DISCLOSURE = {
 };
 
 export const WHITEPAPER_CTA_LABEL = 'Read the full whitepaper (PDF, 24 pp.)';
-export const WHITEPAPER_CTA_BUTTON = 'DOWNLOAD';
+// ADR-005: the whitepaper is a gated asset — the CTA now triggers a
+// single-field email request form (src/components/sections/security/
+// WhitepaperCTA.tsx) instead of downloading a (nonexistent) static PDF.
+export const WHITEPAPER_CTA_BUTTON = 'REQUEST THE WHITEPAPER →';
+
+/** Whitepaper request form microcopy — mirrors src/data/demo.ts's
+ *  demoFormCopy pattern (label/placeholder/error/success strings, single
+ *  source of truth for both the form component and its server action). */
+export const WHITEPAPER_FORM_COPY = {
+  emailLabel: 'Work email',
+  emailPlaceholder: 'you@company.com',
+  emailError: 'Enter a valid work email.',
+  genericError: 'That didn’t go through. Nothing was lost — try once more.',
+  success: 'Request received. The whitepaper arrives in your inbox within one business day.',
+};

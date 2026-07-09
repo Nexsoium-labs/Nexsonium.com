@@ -60,3 +60,23 @@ export const demoLeadSchema = z.object({
 });
 
 export type DemoLead = z.infer<typeof demoLeadSchema>;
+
+// WhitepaperLead: the Security-page gated whitepaper request — a single
+// work-email field, reusing the same isWorkEmail/WORK_EMAIL_ERROR rule and
+// the same honeypot/time-gate anti-spam mechanics (Decision D8) as
+// demoLeadSchema above. Consumed by src/app/security/actions.ts and
+// src/components/sections/security/WhitepaperCTA.tsx.
+export const whitepaperLeadSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .min(1, WORK_EMAIL_ERROR)
+    .email(WORK_EMAIL_ERROR)
+    .refine(isWorkEmail, WORK_EMAIL_ERROR),
+  // Anti-spam (Decision D8) — identical mechanics to demoLeadSchema's
+  // companyWebsite/renderedAt pair; see the comment there for rationale.
+  companyWebsite: z.string().optional().default(''),
+  renderedAt: z.coerce.number(),
+});
+
+export type WhitepaperLead = z.infer<typeof whitepaperLeadSchema>;

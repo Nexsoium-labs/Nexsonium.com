@@ -334,6 +334,7 @@ export default function ScrollFilm() {
     return (
       <section
         aria-label="How Nx runs a task"
+        data-simulation="true"
         style={{ borderTop: `1px solid ${HAIRLINE}`, padding: "96px 0" }}
       >
         {Header}
@@ -353,6 +354,7 @@ export default function ScrollFilm() {
     return (
       <section
         aria-label="How Nx runs a task"
+        data-simulation="true"
         style={{ borderTop: `1px solid ${HAIRLINE}`, padding: "96px 0" }}
       >
         {Header}
@@ -375,7 +377,7 @@ export default function ScrollFilm() {
 
   // ── FILM (desktop ≥768px, motion allowed): pinned scrub ──────────────────────
   return (
-    <section aria-label="How Nx runs a task" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
+    <section aria-label="How Nx runs a task" data-simulation="true" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
       {/* Pre-sized wrapper supplies the 400vh scroll length. pinSpacing:false means
           GSAP injects NO spacer → zero CLS (risk 8). */}
       <div ref={rootRef} style={{ position: "relative", minHeight: "400vh" }}>

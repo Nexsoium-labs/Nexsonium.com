@@ -17,11 +17,12 @@ import { Nav } from "@/components/chrome/Nav";
 import { TickerProvider } from "@/components/systems/LivingTicker/TickerProvider";
 import { ibmPlexMono, instrumentSans, instrumentSerif } from "@/lib/fonts";
 import { LenisProvider } from "@/lib/motion/lenis";
+import { createMetadata, ORGANIZATION_JSON_LD, ROUTE_SEO, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NEXSONIUM — Autonomous Operations",
-  description: "Nx, the element of autonomous operations.",
+  metadataBase: new URL(SITE_URL),
+  ...createMetadata("/", ROUTE_SEO["/"]),
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -31,6 +32,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${instrumentSerif.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="bg-ink-0 font-sans text-paper antialiased">
+        {/* Organization JSON-LD: static, script-generated object (ORGANIZATION_JSON_LD), never user input. react/no-danger is not enabled in this project's eslint config (verified via build output), so no suppression comment is needed. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
         <MotionConfig reducedMotion="user">
           <LazyMotion features={domAnimation} strict>
             <LenisProvider>

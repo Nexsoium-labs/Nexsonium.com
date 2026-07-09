@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit",
     "extract": "node scripts/extract-export.mjs",
     "extract:bodies": "node scripts/extract-tab-bodies.mjs",
-    "crawl": "node scripts/crawl-links.mjs"
+    "crawl": "node scripts/crawl-links.mjs",
+    "check-content": "node scripts/check-content.mjs",
+    "sitemap-gate": "node scripts/sitemap-route-gate.mjs",
+    "aurum-sweep": "node scripts/aurum-sweep-capture.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.6.1",
