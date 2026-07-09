@@ -1,0 +1,55 @@
+Nx
+NEXSONIUM
+Product
+Customers
+Security
+Pricing
+REQUEST DEMO
+
+JOURNAL
+/
+02
+
+01 — AUDIT
+02 — PRICING
+03 — CEILING
+Why we bill on runs, not seats.
+
+Seat pricing made sense when software was a tool a person used. An agent isn’t a tool; it’s headcount that happens to be software.
+
+APRIL 2026 · 4 MIN READ · NEXSONIUM TEAM
+
+Ask a SaaS vendor how many seats you need and you’ve already lost the thread. Seats measure how many humans are logged in, which was a fine proxy for value when software was a faster pen. It is not a proxy for anything when the software is doing the work a person used to do.
+
+We priced Nx on completed, verified workflow runs for a blunt reason: that’s the unit that maps to value delivered. A finance team running 50,000 invoice-matches a year is buying 50,000 outcomes, not 50,000 logins. Charging them per seat would mean charging them for the wrong thing — and worse, it would reward us for adding friction, not removing it.
+
+Run-based pricing also fixes an incentive problem seat pricing quietly creates. A vendor billing per seat wants more people logged in, not fewer errors. A vendor billing per run wants every run to complete cleanly the first time — which is also what the customer wants. We don’t charge for failed or human-reverted runs, on any tier, because billing a customer for our mistake is not a business model, it’s a tax.
+
+The number that surprised us: customers don’t ask for seat-based pricing back, even the ones who came from RPA tools billed that way. Once you’ve seen a bill that tracks outcomes instead of logins, the old model looks like what it always was — a proxy for a proxy.
+
+Nx
+“Bill the outcome, and the incentives sort themselves out.”
+
+→ MORE ESSAYS
+
+01 · ESSAY
+
+The audit is the product.
+
+02 · ESSAY
+
+Why we bill on runs, not seats.
+
+03 · ESSAY
+
+The 60% ceiling.
+
+See Nx run your workflow.
+REQUEST A DEMO
+
+30 MINUTES · YOUR SYSTEMS · LIVE
+
+Nx
+NEXSONIUM
+
+© 2026 NEXSONIUM PRIVATE LIMITED · NX · EST. 2022 · 284.07

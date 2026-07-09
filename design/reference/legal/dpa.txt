@@ -1,0 +1,81 @@
+Nx
+NEXSONIUM
+Product
+Customers
+Security
+Pricing
+REQUEST DEMO
+
+Nx · LEGAL
+
+PRIVACY POLICY
+TERMS OF SERVICE
+DPA
+Data Processing Addendum
+
+EFFECTIVE 01 JAN 2026 · LAST REVIEWED 03 2026 · NEXSONIUM PRIVATE LIMITED
+
+ON THIS PAGE
+
+01 — Roles
+02 — Scope of processing
+03 — Subprocessors
+04 — Security measures
+05 — International transfers
+06 — Audit rights
+07 — Breach notification
+08 — Term
+
+01
+Roles
+
+For personal data processed through the Nx platform on your behalf, you are the Controller and Nexsonium Private Limited is the Processor, as those terms are defined under GDPR and equivalent regional law.
+
+02
+Scope of processing
+
+Processing is limited to what is necessary to plan, execute, and record the workflows you configure, for the duration of your subscription and any contracted retention period thereafter.
+
+03
+Subprocessors
+
+We maintain a current list of infrastructure subprocessors and will notify you of any change with 30 days’ notice, during which you may object on reasonable data-protection grounds.
+
+04
+Security measures
+
+Least-privilege, per-connector credentials rotating every 24 hours; encryption in transit and at rest; single-tenant deployment by default; customer-held keys available on Reactor. Full detail in our Security whitepaper.
+
+05
+International transfers
+
+Where personal data crosses borders, we rely on Standard Contractual Clauses or an equivalent adequacy mechanism recognized in your jurisdiction.
+
+06
+Audit rights
+
+You may audit our compliance with this DPA annually, or promptly following a security incident, on reasonable notice. Our SOC 2 Type II and ISO 27001 reports are available under NDA to satisfy most audit requirements without an on-site visit.
+
+07
+Breach notification
+
+We notify you of a confirmed personal-data breach without undue delay, and in any case within 72 hours of confirmation, with what we know at the time and how we’re responding.
+
+08
+Term
+
+This DPA remains in effect for as long as we process personal data on your behalf under the MSA, and survives termination to the extent processing continues (e.g., ledger retention).
+
+QUESTIONS
+
+Reach the team directly at legal@nexsonium.com.
+
+See Nx run your workflow.
+REQUEST A DEMO
+
+30 MINUTES · YOUR SYSTEMS · LIVE
+
+Nx
+NEXSONIUM
+
+© 2026 NEXSONIUM PRIVATE LIMITED · NX · EST. 2022 · 284.07

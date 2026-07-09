@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Phase-00 canary only. Phase-01 replaces this @theme block with the full
+   tokens.md v1.1 pipeline (all Ink/Paper/Aurum/Signal vars + @utility). */
+@theme {
+  --color-ink-0: #070709;
+  --color-paper: #e9e4d8;
+  --color-aurum: #c9a961;
+}
+
+html,
+body {
+  background-color: var(--color-ink-0);
+  color: var(--color-paper);
+}
+
+/* Token canary: proves @theme CSS vars resolve at build time. */
+.token-canary {
+  border: 1px solid rgba(232, 226, 214, 0.08);
+}
+.token-canary strong {
+  color: var(--color-aurum);
+}

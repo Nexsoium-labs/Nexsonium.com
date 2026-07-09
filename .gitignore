@@ -1,0 +1,53 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# playwright
+/playwright-report/
+/test-results/
+/blob-report/
+/.cache/
+# NOTE: we DO NOT install a browser into the repo; `npx playwright install`
+# writes to the user cache, not here — nothing to ignore for that.
+
+# editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ---------------------------------------------------------------------------
+# DELIBERATELY NOT IGNORED — the fidelity baseline is committed on purpose:
+#   design/reference/**/dom.html   (13 rendered DOMs)
+#   design/reference/**/*.png      (26 baseline screenshots)
+#   export/**                      (the locked originals)
+# Tradeoff (recorded): the 26 PNGs add ~15-40 MB to the repo. Accepted — they
+# are the pixel-truth every later phase diffs against; a baseline that can
+# drift or vanish is worthless. If repo size becomes a problem, move PNGs to
+# Git LFS in a later phase — never delete them.
+# ---------------------------------------------------------------------------

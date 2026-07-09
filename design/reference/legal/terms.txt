@@ -1,0 +1,81 @@
+Nx
+NEXSONIUM
+Product
+Customers
+Security
+Pricing
+REQUEST DEMO
+
+Nx · LEGAL
+
+PRIVACY POLICY
+TERMS OF SERVICE
+DPA
+Terms of Service
+
+EFFECTIVE 01 JAN 2026 · LAST REVIEWED 03 2026 · NEXSONIUM PRIVATE LIMITED
+
+ON THIS PAGE
+
+01 — Agreement
+02 — The service
+03 — Approval gates are your responsibility
+04 — Fees & runs
+05 — Data & IP
+06 — Warranties & liability
+07 — Termination
+08 — Governing law
+
+01
+Agreement
+
+These Terms govern access to nexsonium.com and, alongside your Master Services Agreement (“MSA”), the Nx platform. If your organization has a signed MSA, that agreement controls in the event of conflict.
+
+02
+The service
+
+Nx provides autonomous agents that plan, execute, and record enterprise workflow steps across your connected systems. We are a processor of your operational data and a controller only of the account data described in our Privacy Policy.
+
+03
+Approval gates are your responsibility
+
+Nx enforces the approval gates you configure; it does not decide where gates belong. You are responsible for setting gates appropriate to your risk tolerance and regulatory obligations. Nexsonium is not liable for actions correctly executed within customer-configured authority.
+
+04
+Fees & runs
+
+Fees are billed on completed workflow runs per your order form, in the tier and volume purchased (Element, Compound, or Reactor). Failed or human-reverted runs are never billed. Overage beyond contracted run volume is billed per the rate card in your order form.
+
+05
+Data & IP
+
+You retain all rights to your data. We retain all rights to the Nx platform, models, and evidence-ledger technology. Nothing here grants either party rights beyond what is needed to provide or use the service.
+
+06
+Warranties & liability
+
+The service is provided under the warranties set out in your MSA. Except as your MSA provides, the service is provided “as is”; aggregate liability is capped as stated in your order form.
+
+07
+Termination
+
+Either party may terminate for uncured material breach with 30 days’ written notice. On termination, we make your evidence-ledger export available for 90 days.
+
+08
+Governing law
+
+These Terms are governed by the laws of the Republic of India. Disputes are subject to arbitration seated in Bengaluru, Karnataka, unless your MSA specifies otherwise.
+
+QUESTIONS
+
+Reach the team directly at legal@nexsonium.com.
+
+See Nx run your workflow.
+REQUEST A DEMO
+
+30 MINUTES · YOUR SYSTEMS · LIVE
+
+Nx
+NEXSONIUM
+
+© 2026 NEXSONIUM PRIVATE LIMITED · NX · EST. 2022 · 284.07

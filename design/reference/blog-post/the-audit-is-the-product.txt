@@ -1,0 +1,57 @@
+Nx
+NEXSONIUM
+Product
+Customers
+Security
+Pricing
+REQUEST DEMO
+
+JOURNAL
+/
+01
+
+01 — AUDIT
+02 — PRICING
+03 — CEILING
+The audit is the product.
+
+Everyone demos the agent doing the work. Nobody demos the agent explaining the work to a regulator, eleven months later, under oath.
+
+MARCH 2026 · 6 MIN READ · NEXSONIUM TEAM
+
+Every autonomy demo follows the same script. An agent reads an inbox, drafts a response, files a form, closes a ticket. The room applauds the speed. Nobody in the room asks the only question that matters a year later: can you show me why it did that?
+
+We learned this the slow way, watching pilot after pilot stall at the same gate — not a technical one. A compliance one. The agent worked. Nobody could sign off on it, because “it worked” isn’t evidence. An auditor doesn’t accept a demo. An auditor accepts a record.
+
+So we built the record first. Every Nx action writes to an append-only ledger before it executes, not after: the policy it cited, the data it read, the approver who gated it, the output it produced. The agent is, in a real sense, a byproduct of the ledger — it exists to generate evidence, and the work is what falls out of doing that correctly.
+
+This ordering sounds backwards until you sit across from a Chief Audit Executive. Then it’s the only ordering that survives contact with the room. Castellan Energy’s auditors didn’t approve invoice automation because it was fast. They approved it because they could query 100% of transactions directly, any time, without asking anyone’s permission.
+
+Every autonomy vendor will converge on this eventually, because the alternative doesn’t scale past a pilot. You cannot audit a black box quarterly forever. At some point the box has to keep its own receipts. We just built the receipts before we built the box.
+
+Nx
+“The breakthrough isn’t the acting. It’s the accounting.”
+
+→ MORE ESSAYS
+
+01 · ESSAY
+
+The audit is the product.
+
+02 · ESSAY
+
+Why we bill on runs, not seats.
+
+03 · ESSAY
+
+The 60% ceiling.
+
+See Nx run your workflow.
+REQUEST A DEMO
+
+30 MINUTES · YOUR SYSTEMS · LIVE
+
+Nx
+NEXSONIUM
+
+© 2026 NEXSONIUM PRIVATE LIMITED · NX · EST. 2022 · 284.07

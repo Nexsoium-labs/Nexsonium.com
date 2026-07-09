@@ -1,0 +1,57 @@
+Nx
+NEXSONIUM
+Product
+Customers
+Security
+Pricing
+REQUEST DEMO
+
+JOURNAL
+/
+03
+
+01 — AUDIT
+02 — PRICING
+03 — CEILING
+The 60% ceiling.
+
+Every RPA program hits the same wall: the last 40% of cases carry judgment, and scripts don’t judge.
+
+MAY 2026 · 7 MIN READ · NEXSONIUM TEAM
+
+Robotic process automation has a number it doesn’t advertise. Across the deployments we’ve studied, script-based automation plateaus around 60% straight-through processing — and stays there, project after project, industry after industry. The remaining 40% isn’t a backlog to burn down. It’s a different kind of problem.
+
+The easy 60% is easy because it’s deterministic: field matches field, threshold clears threshold, route A or route B. The hard 40% requires reading context a script can’t hold — a vendor’s payment terms changed mid-quarter, a claim looks like fraud but isn’t, a filing deadline moved because a regulator issued guidance last Tuesday. Scripts don’t judge. They branch.
+
+Castellan Energy sat at that ceiling for three years before Nx. Their team hadn’t failed to automate — they’d automated everything automatable, and then hired more people to handle exactly the cases that made the job worth having a human in it. The mistake was treating the remaining 40% as a smaller version of the first 60%, instead of a different kind of task entirely.
+
+Judgment with a gate is what closes that gap without pretending the judgment away. Nx agents reason over the ambiguous case the way a senior analyst would — citing policy, weighing precedent — and then stop at a gate a human set, for exactly the cases where a wrong call is expensive. Castellan’s straight-through rate is 99.7% now, not because the last 40% became deterministic, but because judgment became something software could do and still show its work.
+
+The ceiling was never a technology limit. It was a category error — asking scripts to do a job that required reasoning, then blaming the scripts when they couldn’t.
+
+Nx
+“Judgment with a gate is not a compromise. It’s the whole idea.”
+
+→ MORE ESSAYS
+
+01 · ESSAY
+
+The audit is the product.
+
+02 · ESSAY
+
+Why we bill on runs, not seats.
+
+03 · ESSAY
+
+The 60% ceiling.
+
+See Nx run your workflow.
+REQUEST A DEMO
+
+30 MINUTES · YOUR SYSTEMS · LIVE
+
+Nx
+NEXSONIUM
+
+© 2026 NEXSONIUM PRIVATE LIMITED · NX · EST. 2022 · 284.07
