@@ -7,11 +7,11 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   eslint: {
-    // Phase-00 ONLY: skip lint DURING build so the critical build gate
-    // (Task 3) isolates the Tailwind-v4/lightningcss-on-a-spaced-path risk
-    // and cannot be muddied by a lint-config issue. Lint still runs via
-    // `npm run lint`. Phase-01 flips this to false.
-    ignoreDuringBuilds: true,
+    // Phase-01+: lint IS enforced during build. Phase-00 set this to `true`
+    // as a phase-00-only isolation (so the Tailwind-v4/lightningcss build
+    // gate couldn't be muddied by a lint-config issue); from phase-01
+    // onward, `npm run build` fails on any ESLint error.
+    ignoreDuringBuilds: false,
   },
 };
 

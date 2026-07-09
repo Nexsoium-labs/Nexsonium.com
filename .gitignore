@@ -33,6 +33,8 @@ next-env.d.ts
 /test-results/
 /blob-report/
 /.cache/
+# Playwright MCP scratch (snapshots, console logs) from boss visual-QA runs
+/.playwright-mcp/
 # NOTE: we DO NOT install a browser into the repo; `npx playwright install`
 # writes to the user cache, not here — nothing to ignore for that.
 

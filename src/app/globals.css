@@ -1,23 +1,284 @@
+/* src/app/globals.css */
 @import "tailwindcss";
 
-/* Phase-00 canary only. Phase-01 replaces this @theme block with the full
-   tokens.md v1.1 pipeline (all Ink/Paper/Aurum/Signal vars + @utility). */
+/*
+ * NEXSONIUM — Ink & Aurum design tokens (tokens.md v1.1, locked 2026-07-08).
+ * This file is the single source of truth for the Tailwind v4 theme layer.
+ * Components must reference these tokens (bg-ink-0, text-paper, border-hairline,
+ * text-display-xl, etc.) — never hardcode a hex/rgba value in a component.
+ */
+
 @theme {
+  /* === Color — Ink (surfaces), tokens.md §1 === */
   --color-ink-0: #070709;
+  --color-ink-1: #0c0c10;
+  --color-ink-2: #131318;
+  --color-hairline: rgba(232, 226, 214, 0.08);
+  --color-hairline-strong: rgba(232, 226, 214, 0.14);
+  /* Elevation-tier hairlines, tokens.md §4: resting reuses --color-hairline
+     (0.08). These two are distinct from hairline-strong (0.14, reserved for
+     logo chrome per §8.1) — they drive .hairline-card's hover/active states. */
+  --color-hairline-elevated: rgba(232, 226, 214, 0.16); /* hover */
+  --color-hairline-active: rgba(232, 226, 214, 0.24); /* active section */
+
+  /* === Color — Paper (light section + text), tokens.md §1 === */
   --color-paper: #e9e4d8;
-  --color-aurum: #c9a961;
+  --color-paper-dim: #8d8a80;
+  --color-paper-faint: #56544d;
+  --color-ink-on-paper: #0c0c10;
+
+  /* === Color — Aurum (accent, max ONE appearance per viewport), tokens.md §1 === */
+  --color-aurum: #c9a961; /* oklch(0.74 0.08 90) per tokens.md; hex kept as the
+                              source of truth for exact reproducibility */
+  --color-aurum-deep: #9c7c3c;
+  --color-aurum-glow: rgba(201, 169, 97, 0.1);
+
+  /* === Color — Signal (live-state only), tokens.md §1 === */
+  --color-signal: #46c288;
+
+  /* === Type — scale, tokens.md §2 (desktop, clamps to mobile) === */
+  --text-display-xl: clamp(3.5rem, 7vw, 5.75rem); /* 56px -> 92px */
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.02em;
+
+  --text-display: clamp(2.5rem, 5vw, 4rem); /* 40px -> 64px */
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.015em;
+
+  --text-h2: clamp(2rem, 4vw, 2.875rem); /* 32px -> 46px */
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: 1.625rem; /* 26px */
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: 0em;
+
+  --text-body-lg: 1.1875rem; /* 19px */
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--letter-spacing: 0em;
+
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+
+  --text-small: 0.875rem; /* 14px */
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: 0em;
+
+  --text-mono-label: 0.6875rem; /* 11px */
+  --text-mono-label--line-height: 1.4;
+  --text-mono-label--letter-spacing: 0.2em;
+
+  --text-mono-data: 0.8125rem; /* 13px */
+  --text-mono-data--line-height: 1.5;
+  --text-mono-data--letter-spacing: 0em;
+
+  --text-metric: clamp(3rem, 5vw, 4.25rem); /* 48px -> 68px */
+  --text-metric--line-height: 1;
+  --text-metric--letter-spacing: -0.02em;
+
+  /* === Spacing — section rhythm only, tokens.md §3 === */
+  /* Every other spacing value (4·8·12·16·24·32·48·64·96·140·200) is a
+     multiple of Tailwind v4's default 4px base unit and already works
+     natively (p-1=4px ... p-24=96px ... p-35=140px ... p-50=200px). Section
+     rhythm needs a token because it RESPONSIVELY swaps 140<->96 — that swap
+     has no native Tailwind mechanism, hence the .section-y utility below. */
+  --spacing-section-desktop: 8.75rem; /* 140px */
+  --spacing-section-mobile: 6rem; /* 96px */
+
+  /* === Container, tokens.md §3 (max-width 1200; gutter = px-8, native 32px) === */
+  --container-page: 75rem; /* 1200px */
+
+  /* === Radius, tokens.md §4 (default 0 = Tailwind's built-in rounded-none) === */
+  --radius-1: 2px; /* buttons, inputs only */
+
+  /* === Motion, tokens.md §6 — the one ease, three durations === */
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-micro: 160ms;
+  --duration-standard: 420ms;
+  --duration-cinematic: 800ms;
 }
 
-html,
-body {
-  background-color: var(--color-ink-0);
-  color: var(--color-paper);
+/*
+ * next/font/google (src/lib/fonts.ts) sets CSS variables on <html> at
+ * runtime (layout.tsx, Task 15). @theme inline is required — not plain
+ * @theme — because these values don't exist at Tailwind's build-time CSS
+ * analysis, only in the browser.
+ */
+@theme inline {
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
-/* Token canary: proves @theme CSS vars resolve at build time. */
-.token-canary {
-  border: 1px solid rgba(232, 226, 214, 0.08);
+/*
+ * Canonical design-token aliases (tokens.md uses BARE names: ink-0, paper,
+ * aurum…). Tailwind v4 @theme emits colors under a required `--color-` prefix,
+ * so `var(--color-paper)` is the generated name. We ALSO expose each token
+ * under its bare canonical name here so inline `style={{ color: 'var(--paper)' }}`
+ * resolves everywhere (e.g. phase-06's inline-styled component tree uses the
+ * bare form). Both `var(--paper)` and `var(--color-paper)` are valid; the
+ * Tailwind utility classes (bg-paper, text-aurum) remain the primary interface.
+ * These aliases must come AFTER @theme so the --color-* values are defined.
+ */
+:root {
+  --ink-0: var(--color-ink-0);
+  --ink-1: var(--color-ink-1);
+  --ink-2: var(--color-ink-2);
+  --hairline: var(--color-hairline);
+  --hairline-strong: var(--color-hairline-strong);
+  --hairline-elevated: var(--color-hairline-elevated);
+  --hairline-active: var(--color-hairline-active);
+  --paper: var(--color-paper);
+  --paper-dim: var(--color-paper-dim);
+  --paper-faint: var(--color-paper-faint);
+  --ink-on-paper: var(--color-ink-on-paper);
+  --aurum: var(--color-aurum);
+  --aurum-deep: var(--color-aurum-deep);
+  --aurum-glow: var(--color-aurum-glow);
+  --signal: var(--color-signal);
 }
-.token-canary strong {
-  color: var(--color-aurum);
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink-0);
+    color: var(--color-paper);
+  }
+
+  /* tokens.md §8.3 — 1px aurum ring, 2px offset, on every interactive
+     element. .on-paper sections swap to aurum-deep. */
+  :focus-visible {
+    outline: 1px solid var(--color-aurum);
+    outline-offset: 2px;
+  }
+
+  .on-paper :focus-visible,
+  .on-paper:focus-visible {
+    outline-color: var(--color-aurum-deep);
+  }
+}
+
+/* tokens.md §2 — mono labels: 11px, uppercase, +0.2em tracking, always mono. */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-label);
+  line-height: var(--text-mono-label--line-height);
+  letter-spacing: var(--text-mono-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* tokens.md §8.4 — platinum vertical gradient; stops END at 65% alpha
+   (never 60% or lower — banding). #E9E4D8 == rgb(233,228,216), so the
+   second stop is literally "paper at 65% alpha". */
+@utility metric-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    #e9e4d8 20%,
+    rgba(233, 228, 216, 0.65) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* tokens.md §4 — elevation tiers: resting 0.08 -> hover 0.16 -> active 0.24.
+   [data-active="true"] is the hook for a JS-driven "currently selected"
+   state (e.g. a tab or switcher); :hover covers the pointer case. */
+@utility hairline-card {
+  border: 1px solid var(--color-hairline);
+  transition: border-color var(--duration-standard) var(--ease-signature);
+
+  &:hover {
+    border-color: var(--color-hairline-elevated);
+  }
+
+  &[data-active="true"] {
+    border-color: var(--color-hairline-active);
+  }
+}
+
+/* tokens.md §8.5 — body text measure, max 620px in full-width sections. */
+@utility measure {
+  max-width: 38.75rem; /* 620px */
+}
+
+/* tokens.md §3 — section rhythm: 140 desktop / 96 mobile, mobile-first. */
+@utility section-y {
+  padding-block: var(--spacing-section-mobile);
+
+  @media (min-width: 48rem) {
+    padding-block: var(--spacing-section-desktop);
+  }
+}
+
+@layer utilities {
+  /* Heartbeat.tsx (Task 12) — pure CSS per the motion-engine split
+     (CSS owns infinite loops). tokens.md §6: signal pulse crosses
+     left -> right, 6s linear infinite. */
+  .heartbeat-track {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-hairline);
+  }
+
+  .heartbeat-dot {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--color-signal);
+    transform: translate(-50%, -50%);
+    animation: heartbeat-cross 6s linear infinite;
+  }
+
+  @keyframes heartbeat-cross {
+    0% {
+      left: 0%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  /* AtmosphereGlow.tsx (Task 14) drift — transform-only, 60-90s range
+     (75s chosen as the midpoint), per tokens.md §5/§8.2. */
+  .atmosphere-drift {
+    animation: atmosphere-drift 75s var(--ease-signature) infinite;
+  }
+
+  @keyframes atmosphere-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(2%, -3%, 0);
+    }
+  }
+}
+
+/* tokens.md §6 — reduced motion: loops disabled. Component-level JS gating
+   (usePrefersReducedMotion) covers Framer Motion primitives; this is the
+   CSS-level fallback for the two pure-CSS infinite loops, per the
+   framer-motion skill's "always include a CSS fallback" guidance. */
+@media (prefers-reduced-motion: reduce) {
+  .heartbeat-dot {
+    animation: none;
+    left: 50%;
+  }
+
+  .atmosphere-drift {
+    animation: none;
+  }
 }
