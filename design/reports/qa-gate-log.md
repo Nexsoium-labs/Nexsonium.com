@@ -46,6 +46,9 @@ placeholders nulled, heading semantics.
 | Heading order | **PASS** | 23/23 routes |
 | A11y / keyboard | **PASS** | axe clean, focus rings present, no keyboard traps (after harness fix below) |
 | Mobile nav | **PASS** (manual, live DOM) | 44×44 trigger · `aria-expanded` false→true · label "Open menu"→"Close menu" · 5 links incl. `/solutions` · Escape unmounts + returns focus · desktop trigger `display:none`, link row unchanged |
+| Lighthouse mobile | **PASS** | `/` 96 perf / 100 a11y · `/platform` 99/96 · `/pricing` 94/100 · `/customers/castellan-energy` 96/100 — all ≥90 on both. First run against post-fix code; the prior reports were 2026-07-10 and predated every change in this pass. Benign chrome-launcher EPERM tolerated as designed. |
+| 24-route sweep | **PASS** | `24 routes × 2 widths × 2 motion modes, zero console errors, no drift` — 96 fresh PNGs. Also removed 13 stray `_tmp_*.png` crops left by the D5 reviewers' pixel-sampling. |
+| D5 believability audit | **COMPLETE — 24/24 scored** | `design/reports/D5-final-audit.md`. Re-scoring the six previously-missing routes against the fresh sweep surfaced F11 (duplicate `$14.2M` metric on finance + energy), visible only on the `/solutions` hub. |
 
 **Harness fix this run.** `a11y-audit.mjs`'s FAQ check located `[aria-expanded]` unscoped. The new
 nav menu trigger precedes page content in the DOM and is `display:none` at desktop widths, so

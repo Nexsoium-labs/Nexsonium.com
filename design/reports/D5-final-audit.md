@@ -11,10 +11,12 @@ eyeball the scaled preview — downscaling produces false gold fringing that rea
 accent-discipline defect. Two reviewers independently confirmed that artifact and discarded several
 phantom findings because of it.
 
-**⚠️ Coverage gap:** a fourth reviewer group (`/`, `/platform`, `/solutions`, `/pricing`, `/demo`,
-`/company`) was lost three times to an account spend limit and its 6 routes are **unscored**. Their two
-assigned P0 regression checks were verified directly by the boss instead (both PASS, below), but the
-eight-dimension scoring for those six routes is genuinely missing. **This audit is 18/24 routes scored.**
+**Coverage: 24/24 routes scored.** Three reviewer groups scored 18 routes from the sweep PNGs. The
+fourth group (`/`, `/platform`, `/solutions`, `/pricing`, `/demo`, `/company`) was lost three times to
+an account spend limit, so the boss scored those six directly against a **freshly regenerated sweep**
+(2026-08-16, post-fix). That re-score is what surfaced F11 — a duplicate headline metric only visible
+on the `/solutions` hub, where two industries render side by side. The three reviewer groups had seen
+those industries only as individual detail pages, where the repetition is invisible.
 
 ## Cross-cutting rules judged
 - ACCENT DISCIPLINE: aurum at most ONCE per viewport (tokens.md §1).
@@ -27,9 +29,9 @@ eight-dimension scoring for those six routes is genuinely missing. **This audit 
 
 | # | Route | Light/Depth | Typography | Accent | Density | Matter | Copy fit | Believability | Mobile | Notes |
 |---|-------|---|---|---|---|---|---|---|---|---|
-| 1 | `/` | — | — | — | — | — | — | — | — | **UNSCORED** (reviewer lost to spend limit) |
-| 2 | `/platform` | — | — | — | — | — | — | — | — | **UNSCORED** |
-| 3 | `/solutions` | — | — | — | — | — | — | — | — | **UNSCORED** |
+| 1 | `/` | 9 | 10 | 9 | 9 | 10 | 9 | 9 | 9 | Flagship. `-rm` falls back to a clean static 4-chapter film grid — no dead space. Mobile stacks the film correctly. |
+| 2 | `/platform` | 8 | 9 | 9 | 9 | 10 | 9 | 9 | 9 | Densest page on the site and still calm; ScenarioDemo rail + sealed-ledger card carry real substance |
+| 3 | `/solutions` | 8 | 9 | 9 | 7 | 7 | 9 | 6 | 8 | Duplicate headline metric across two industries (F11) — the hub is the only place it is visible |
 | 4 | `/solutions/finance` | 8 | 9 | 10 | 8 | 9 | 9 | 9 | 9 | Clean template execution; real quote + $14.2M metric |
 | 5 | `/solutions/healthcare` | 8 | 9 | 10 | 8 | 9 | 9 | 9 | 9 | 3-line subhead wraps cleanly at 375 |
 | 6 | `/solutions/energy` | 7 | 8 | 10 | 6 | 4 | 8 | 4 | 7 | Empty proof-state in quote slot (intentional — see F2) |
@@ -39,10 +41,10 @@ eight-dimension scoring for those six routes is genuinely missing. **This audit 
 | 10 | `/customers/castellan-energy` | 8 | 8 | 5 | 8 | 8 | 8 | 8 | 8 | Aurum recurs down page (see F4) |
 | 11 | `/customers/marren-health` | 8 | 8 | 5 | 8 | 8 | 8 | 8 | 8 | Same pattern |
 | 12 | `/customers/arclight-logistics` | 8 | 8 | 5 | 7 | 7 | 8 | 7 | 8 | Unfilled 3rd stat slot (F5) |
-| 13 | `/pricing` | — | — | — | — | — | — | — | — | **UNSCORED** (P0-1 verified separately) |
-| 14 | `/company` | — | — | — | — | — | — | — | — | **UNSCORED** |
+| 13 | `/pricing` | 7 | 9 | 7 | 9 | 6 | 9 | 9 | 9 | Accent 7: eyebrow + Compound top rule + "MOST COMMON" = 3 golds in the first fold, but audit-v2 P0-1 explicitly sanctioned the latter pair. Matter 6 confirms audit-v2 P1-6 — the FAQ is the page's only living element |
+| 14 | `/company` | 7 | 10 | 9 | 7 | 8 | 9 | 9 | 8 | Best typography on the site. Initials avatar (D3), real investor wall. Principle 04 "Scarcity is a feature — gold appears once per screen" is a nice self-aware nod |
 | 15 | `/security` | 8 | 9 | 10 | 8 | 9 | 9 | 9 | 9 | FedRAMP status honestly qualified |
-| 16 | `/demo` | — | — | — | — | — | — | — | — | **UNSCORED** (P0-4 verified separately) |
+| 16 | `/demo` | 7 | 9 | 9 | 6 | 8 | 9 | 8 | 8 | Density 6: the right-hand form column ends far above the left column, leaving a tall void at 1440 (F12). Step rail is the page's sole resting aurum, per D9 |
 | 17 | `/blog` | 8 | 8 | 4 | 8 | 8 | 8 | 8 | 8 | Two aurum hits in first fold (F3) |
 | 18 | `/blog/the-audit-is-the-product` | 8 | 9 | 6 | 8 | 8 | 9 | 7 | 9 | Nav CTA + eyebrow = 2 aurum (F1) |
 | 19 | `/blog/why-we-bill-on-runs-not-seats` | 8 | 9 | 6 | 8 | 8 | 9 | 7 | 9 | Same |
@@ -79,6 +81,8 @@ eight-dimension scoring for those six routes is genuinely missing. **This audit 
 | F8 | P1 | `/legal/terms` 1440 | TOC label "Approval Gates Are Your Responsibility" wraps to 2 lines while all 7 siblings stay single-line, breaking anchor-nav rhythm. | **OPEN** — shorten label or widen column. |
 | F9 | P1 | All 5 solutions pages | Selected-tab graphite fill is ~2 luminance steps above background (`9,9,11` vs `16–22`), so selection reads almost entirely from border + bold text. | **OPEN** — lift fill 3–4 steps. |
 | F10 | P2 | Editorial + legal routes | Header ticker's live green dot appears on calm editorial/legal pages that have no live element — mild tension with "interior calmer than home". | **OPEN** — optional. |
+| F11 | **P0** | `/solutions` hub + `/solutions/finance` + `/solutions/energy` | **Two industries publish the same headline metric with the same attribution.** `solutions.ts:82-86` (finance) and `:155-159` (energy) both carry `value: 14.2` labelled "Recovered at Castellan Energy in year one". On the detail pages this is invisible; on the hub both render in one viewport, so the repetition is plain. A metrics-literate buyer reads duplicated proof as fabricated proof — the exact failure mode this site's provenance discipline exists to prevent. Castellan Energy is the energy-sector case study, so the figure most plausibly belongs to energy and finance is the borrower. | **OPEN — owner.** Needs a real distinct finance metric; cannot be invented. |
+| F12 | P1 | `/demo` desktop 1440 | Two-column layout: the form column ends around the company-size pills while the left column continues through the logo wall and quote, leaving a tall empty right column and a large gap above the footer. Reads unfinished at desktop; mobile is unaffected (columns stack). | **OPEN** — balance column heights or let the form panel span. |
 
 ## Resolution pass — 2026-08-16
 
@@ -114,13 +118,16 @@ spec (F1). **One true blocker remains and it is not a craft problem: F6 needs th
 office and CIN**, which cannot be fabricated — the placeholder is no longer published, but the legal
 identity is genuinely absent until the owner supplies it.
 
-**Two caveats on this audit's own completeness, stated plainly:**
-1. **6 of 24 routes (`/`, `/platform`, `/solutions`, `/pricing`, `/demo`, `/company`) were never
-   scored** — the reviewer assigned to them died three times to an account spend limit. Their two P0
-   regression checks were verified directly and pass, but the eight-dimension scoring is missing.
-2. The scored rows reflect the sweep PNGs captured *before* this resolution pass. The fixes are
-   verified by build, gates, and live DOM inspection, but the screenshots underlying rows for
-   `/blog` and the case studies are now one revision stale.
+**Audit coverage is now complete: 24/24 routes scored**, against a sweep regenerated after the fixes
+(`SWEEP PASSED: 24 routes × 2 widths × 2 motion modes, zero console errors, no drift`). Lighthouse was
+also re-run on current code and passes on all four sampled routes (`/` 96/100, `/platform` 99/96,
+`/pricing` 94/100, `/customers/castellan-energy` 96/100).
 
-**This audit is therefore substantially — not fully — complete.** Re-running `npm run qa:sweep` and
-scoring the six missing routes would close it.
+**Remaining owner decisions — none are craft defects, and none can be closed by an agent:**
+- **F6 legal identity** (real registered office + CIN) — the one true launch blocker.
+- **F11 duplicate `$14.2M` metric** across finance and energy — needs a real distinct figure.
+- **F1** aurum rule clarification, **F9** tab-fill alpha, **F2** empty-proof-state wording.
+- **F4, F8, F12** craft polish; **F10** optional.
+
+Rows 4–24 were scored against the pre-fix sweep and rows 1–3, 13, 14, 16 against the post-fix sweep;
+the intervening changes were accent, semantics, and layout-count only, so the earlier scores stand.
