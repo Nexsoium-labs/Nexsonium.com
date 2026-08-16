@@ -18,8 +18,11 @@ export function EntityStrip() {
         <p className="mono-label m-0 mb-2 tracking-[0.16em] text-paper-faint">
           {SIGN_OFF}
         </p>
-        <p className="m-0 text-sm text-paper-faint">{ENTITY.registeredOffice}</p>
-        <p className="m-0 text-sm text-paper-faint">{ENTITY.cin}</p>
+        {/* Omitted until real values land — see ENTITY in @/data/site. */}
+        {ENTITY.registeredOffice && (
+          <p className="m-0 text-sm text-paper-faint">{ENTITY.registeredOffice}</p>
+        )}
+        {ENTITY.cin && <p className="m-0 text-sm text-paper-faint">{ENTITY.cin}</p>}
       </div>
     </section>
   );

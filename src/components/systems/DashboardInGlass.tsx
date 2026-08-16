@@ -3,14 +3,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  motion,
+  m,
   useScroll,
   useTransform,
   useSpring,
   useInView,
-  useReducedMotion,
   useAnimate,
 } from "motion/react";
+// SSR-safe reduced-motion signal (returns false until mounted) — using Framer's
+// useReducedMotion here caused a hydration mismatch (React #418) because it reads
+// false on the server but true on a reduced-motion client, diverging every
+// `reduced`-dependent render. This hook keeps SSR === first client render.
+import { usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
 
 // ── tokens (verbatim from design/tokens.md v1.1) ───────────────────────────────
 const INK_0 = "#070709";
@@ -18,7 +22,11 @@ const INK_1 = "#0C0C10";
 const INK_2 = "#131318";
 const PAPER = "#E9E4D8";
 const PAPER_DIM = "#8D8A80";
-const PAPER_FAINT = "#56544D";
+// tokens.md v1.2 / ADR-007 — a11y split: FAINT_TEXT (#88827A, >=4.5:1 on ink)
+// for informational text; PAPER_FAINT_DECORATIVE (original #56544D, 2.65:1)
+// only for non-text marks, always paired with aria-hidden.
+const FAINT_TEXT = "#88827A";
+const PAPER_FAINT_DECORATIVE = "#56544D";
 const SIGNAL = "#46C288";
 const HAIRLINE = "rgba(232,226,214,0.08)";
 const HAIRLINE_STRONG = "rgba(232,226,214,0.14)";
@@ -51,8 +59,12 @@ const METRICS: Metric[] = [
 
 // ── count-up cell (mirrors phase-01 CountUp: 1400ms, quartic-out, tabular-nums) ─
 function MetricCell({ metric, run }: { metric: Metric; run: boolean }) {
-  const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(reduced ? metric.value : 0);
+  const reduced = usePrefersReducedMotion();
+  // SSR-deterministic initial value. useReducedMotion() is false on the server
+  // (no matchMedia) but true on a reduced-motion client, so deriving the initial
+  // render from `reduced` mismatches on hydration → React #418. Always start at 0;
+  // the effect below jumps reduced-motion users to the final value after mount.
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (reduced) {
@@ -98,7 +110,7 @@ function MetricCell({ metric, run }: { metric: Metric; run: boolean }) {
       >
         {shown}
       </p>
-      <p style={{ margin: 0, fontFamily: MONO, fontSize: 10, letterSpacing: "0.2em", color: PAPER_FAINT }}>
+      <p style={{ margin: 0, fontFamily: MONO, fontSize: 10, letterSpacing: "0.2em", color: FAINT_TEXT }}>
         {metric.label}
       </p>
     </div>
@@ -106,7 +118,7 @@ function MetricCell({ metric, run }: { metric: Metric; run: boolean }) {
 }
 
 export default function DashboardInGlass() {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const inView = useInView(sectionRef, { amount: 0.25 });
 
@@ -134,11 +146,18 @@ export default function DashboardInGlass() {
 
   // ── scripted cursor + approval gate (useAnimate loop; paused off-screen) ─────
   const [cursorScope, animate] = useAnimate();
-  const [gate, setGate] = useState<"PENDING" | "APPROVED">(reduced ? "APPROVED" : "PENDING");
+  // Start "PENDING" on both server and client (useReducedMotion is false on the
+  // server → deriving the initial gate from `reduced` mismatches on hydration →
+  // React #418). The effect below resolves reduced-motion users to APPROVED.
+  const [gate, setGate] = useState<"PENDING" | "APPROVED">("PENDING");
   const [ripple, setRipple] = useState(false);
 
   useEffect(() => {
-    if (reduced || !inView) return;
+    if (reduced) {
+      setGate("APPROVED");
+      return;
+    }
+    if (!inView) return;
     let cancelled = false;
     const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
     // waypoints in the frame's local px space (see approve-button position below)
@@ -197,7 +216,7 @@ export default function DashboardInGlass() {
 
         {/* ── the glass frame (perspective wrapper → preserve-3d frame → Z layers) ── */}
         <div style={{ perspective: 1200, perspectiveOrigin: "center" }}>
-          <motion.div
+          <m.div
             style={{
               transformStyle: "preserve-3d",
               rotateY: reduced ? -8 : rotateY,
@@ -253,7 +272,7 @@ export default function DashboardInGlass() {
                   NEXSONIUM · OPERATIONS LEDGER
                 </span>
               </div>
-              <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.2em", color: PAPER_FAINT }}>
+              <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.2em", color: FAINT_TEXT }}>
                 418,000 EVENTS/HR
               </span>
             </div>
@@ -268,7 +287,7 @@ export default function DashboardInGlass() {
             {/* runs table — streams on ticker cadence */}
             <div style={{ transform: "translateZ(16px)", padding: "10px 0" }}>
               {rows.map((row, i) => (
-                <motion.div
+                <m.div
                   key={`${row}-${i}-${feedRef.current}`}
                   initial={reduced ? false : { opacity: 0, y: -8 }}
                   animate={{ opacity: i === 0 ? 1 : 0.55 - i * 0.08, y: 0 }}
@@ -285,9 +304,14 @@ export default function DashboardInGlass() {
                     borderBottom: `1px solid ${HAIRLINE}`,
                   }}
                 >
-                  <span style={{ color: i === 0 ? SIGNAL : PAPER_FAINT }}>{i === 0 ? "▸ " : "  "}</span>
+                  {/* decorative row-marker glyph, redundant with the row text
+                      itself — aria-hidden per ADR-007 so it can keep the
+                      darker decorative token. */}
+                  <span aria-hidden="true" style={{ color: i === 0 ? SIGNAL : PAPER_FAINT_DECORATIVE }}>
+                    {i === 0 ? "▸ " : "  "}
+                  </span>
                   {row}
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -322,7 +346,7 @@ export default function DashboardInGlass() {
               >
                 {gate === "APPROVED" ? "APPROVED ✓" : "APPROVE"}
                 {/* click ripple */}
-                <motion.span
+                <m.span
                   aria-hidden
                   initial={false}
                   animate={ripple ? { scale: 2.4, opacity: 0 } : { scale: 0.6, opacity: 0 }}
@@ -337,22 +361,26 @@ export default function DashboardInGlass() {
                 />
               </span>
 
-              {/* scripted cursor (SVG), lifted above the frame in Z */}
-              {!reduced && (
-                <motion.svg
-                  ref={cursorScope}
-                  width="20"
-                  height="24"
-                  viewBox="0 0 20 24"
-                  aria-hidden
-                  initial={{ x: 250, y: 40, opacity: 0 }}
-                  style={{ position: "absolute", top: 0, left: 0, transform: "translateZ(70px)", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))" }}
-                >
-                  <path d="M2 2 L2 18 L6 14 L9 21 L12 20 L9 13 L15 13 Z" fill={PAPER} stroke={INK_0} strokeWidth="1" />
-                </motion.svg>
-              )}
+              {/* Scripted cursor (SVG), lifted above the frame in Z. Rendered
+                  UNCONDITIONALLY (not gated on `reduced`) so the SSR and client
+                  trees match — a `{!reduced && …}` gate omits this element on a
+                  reduced-motion client while the server (useReducedMotion=false)
+                  includes it → hydration HTML mismatch (React #418). It starts at
+                  opacity 0 and is aria-hidden; the animation loop above returns
+                  early for reduced-motion users, so it simply stays invisible. */}
+              <m.svg
+                ref={cursorScope}
+                width="20"
+                height="24"
+                viewBox="0 0 20 24"
+                aria-hidden
+                initial={{ x: 250, y: 40, opacity: 0 }}
+                style={{ position: "absolute", top: 0, left: 0, transform: "translateZ(70px)", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))" }}
+              >
+                <path d="M2 2 L2 18 L6 14 L9 21 L12 20 L9 13 L15 13 Z" fill={PAPER} stroke={INK_0} strokeWidth="1" />
+              </m.svg>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

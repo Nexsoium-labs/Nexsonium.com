@@ -12,7 +12,12 @@ export function PostList() {
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <p className="mono-label m-0 mb-14 text-paper-dim">
-            <span className="text-aurum">01</span> — ESSAYS
+            {/* D5 F3: /blog is the only index page carrying TWO gold eyebrows —
+                BlogIndexHeader's "Nx — JOURNAL" already spends the page's one
+                aurum moment, and this section eyebrow sat in the same fold.
+                Faint here, matching the gray numerals on the essay rows below
+                and how /solutions spends its single gold in the header only. */}
+            <span className="text-paper-faint">01</span> — ESSAYS
           </p>
         </Reveal>
         <div className="flex flex-col border-t border-hairline">

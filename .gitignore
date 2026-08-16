@@ -42,6 +42,11 @@ next-env.d.ts
 design/reports/qa/
 # NOTE: we DO NOT install a browser into the repo; `npx playwright install`
 # writes to the user cache, not here — nothing to ignore for that.
+# phase-11 QA artifacts — regenerable; the .md reports (D5-final-audit,
+# safari-ios-checklist) ARE committed. (design/reports/qa/ ignored above.)
+/design/reports/lighthouse/*.json
+/design/reports/a11y/*.json
+/design/reports/cls.json
 
 # editors
 .vscode/*

@@ -34,9 +34,9 @@ export function SolutionsGrid() {
                   <p className="mono-label m-0 mb-3 text-paper-faint">
                     0{i + 1} — {solution.navLabel}
                   </p>
-                  <h3 className="m-0 mb-2 font-serif text-h3 font-normal leading-snug text-paper transition-colors duration-160 group-hover:text-aurum">
+                  <h2 className="m-0 mb-2 font-serif text-h3 font-normal leading-snug text-paper transition-colors duration-160 group-hover:text-aurum">
                     {solution.h1}
-                  </h3>
+                  </h2>
                   <p className="m-0 text-sm leading-normal text-paper-dim">
                     {solution.sub}
                   </p>

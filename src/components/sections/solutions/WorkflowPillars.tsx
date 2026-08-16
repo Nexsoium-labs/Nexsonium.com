@@ -28,9 +28,14 @@ export function WorkflowPillars({ solution }: { solution: Solution }) {
                 <p className="mono-label m-0 mb-6 text-paper-faint">
                   {pillar.index}
                 </p>
-                <h3 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
+                {/* h2, not h3: the section's "02 — WHERE IT RUNS" eyebrow is a
+                    styled label rather than a heading, so these card titles are
+                    the first headings under the page h1 — an h3 here skipped a
+                    level (axe heading-order). Visual size is carried by the
+                    `text-h3` utility, so the tag change is purely semantic. */}
+                <h2 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
                   {pillar.title}
-                </h3>
+                </h2>
                 <p className="m-0 text-sm leading-relaxed text-paper-dim">
                   {pillar.body}
                 </p>

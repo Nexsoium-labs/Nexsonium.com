@@ -23,7 +23,7 @@ function ensureRegistered() {
 export interface UseScrollFilmArgs {
   /** the pre-sized outer wrapper (min-height:400vh) that provides scroll length */
   rootRef: RefObject<HTMLDivElement | null>;
-  /** the sticky, viewport-height stage that gets pinned in place */
+  /** the viewport-height stage held in place by CSS position:sticky */
   stageRef: RefObject<HTMLDivElement | null>;
   /** the chapter panels (index 0..N-1) that crossfade */
   chapterRefs: MutableRefObject<Array<HTMLDivElement | null>>;
@@ -36,10 +36,11 @@ export interface UseScrollFilmArgs {
 }
 
 /**
- * Pins `stageRef`, scrubs a crossfade timeline across the chapter panels, snaps to
- * each chapter, and reports the active index via `onActiveChange`. Wires ScrollTrigger
- * to the global Lenis instance and refreshes on mount + fonts.ready. Tears down its own
- * triggers/tweens (and the Lenis subscription) on unmount — nothing global is touched.
+ * Scrubs a crossfade timeline across the chapter panels (which sit on a CSS-sticky
+ * `stageRef` — the stage is held by sticky, not a GSAP pin), snaps to each chapter,
+ * and reports the active index via `onActiveChange`. Wires ScrollTrigger to the global
+ * Lenis instance and refreshes on mount + fonts.ready. Tears down its own triggers/tweens
+ * (and the Lenis subscription) on unmount — nothing global is touched.
  */
 export function useScrollFilm({
   rootRef,
@@ -93,8 +94,10 @@ export function useScrollFilm({
           trigger: root,
           start: "top top",
           end: "bottom bottom",
-          pin: stage,
-          pinSpacing: false, // wrapper is pre-sized 400vh → no pin-spacer injected → zero CLS (risk 8)
+          // The stage is held in place by CSS position:sticky (see ScrollFilm.tsx),
+          // NOT by a GSAP pin. Sticky reserves its own flow space, so the stage can
+          // never pin/unpin-jump — GSAP here only scrubs the crossfade timeline and
+          // snaps. This decouples layout (CSS) from animation (GSAP) → zero CLS (risk 8).
           scrub: 0.5,
           snap: {
             snapTo: 1 / (N - 1), // snaps to 0, 1/3, 2/3, 1

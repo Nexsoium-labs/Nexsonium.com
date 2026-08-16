@@ -10,11 +10,11 @@ export const metadata: Metadata = createMetadata("/pricing", ROUTE_SEO["/pricing
 
 export default function PricingPage() {
   return (
-    <>
+    <main>
       <PricingHero />
       <PricingTiers />
       <ComparisonTable />
       <FaqAccordion />
-    </>
+    </main>
   );
 }

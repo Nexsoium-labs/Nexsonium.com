@@ -18,11 +18,35 @@ interface RevealProps {
   delay?: number;
   className?: string;
   as?: RevealTag;
+  /**
+   * LCP-safe mode. Renders a plain (non-motion) element that is VISIBLE from
+   * SSR and plays its entrance via a pure-CSS animation on first paint
+   * (globals.css `.reveal-immediate`) instead of a JS/hydration-gated Framer
+   * Motion reveal — so an above-the-fold LCP element paints at FCP, not at
+   * hydration time. Use ONLY on the single above-the-fold LCP element per
+   * route; `delay` is intentionally not applied (the LCP element must not wait).
+   */
+  immediate?: boolean;
 }
 
-export function Reveal({ children, delay = 0, className = "", as = "div" }: RevealProps) {
+export function Reveal({
+  children,
+  delay = 0,
+  className = "",
+  as = "div",
+  immediate = false,
+}: RevealProps) {
   const reducedMotion = usePrefersReducedMotion();
   const Component = m[as];
+
+  if (immediate) {
+    const Tag = as;
+    return (
+      <Tag data-reveal="immediate" className={`reveal-immediate ${className}`.trim()}>
+        {children}
+      </Tag>
+    );
+  }
 
   if (reducedMotion) {
     return (

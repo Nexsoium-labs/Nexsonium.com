@@ -34,8 +34,16 @@ export function CountUp({
   className = "",
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  const numberRef = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   const reducedMotion = usePrefersReducedMotion();
+  // `display` is React's source of truth for the SETTLED value only. The
+  // per-frame count-up is written straight to the number text node via
+  // numberRef (below) so the rAF loop triggers zero React re-renders — a
+  // page with many in-view CountUps otherwise re-renders ~84×/instance across
+  // the 1400ms, a real TBT/main-thread cost (phase-11 Task 9). The final
+  // setDisplay hands the settled value back to React so any later re-render
+  // keeps the real number, and SSR/hydration render a matching 0.
   const [display, setDisplay] = useState(0);
   const hasAnimated = useRef(false);
 
@@ -46,7 +54,8 @@ export function CountUp({
     if (!isInView || hasAnimated.current) return;
     hasAnimated.current = true;
 
-    if (reducedMotion) {
+    const node = numberRef.current;
+    if (reducedMotion || !node) {
       setDisplay(value);
       return;
     }
@@ -58,18 +67,19 @@ export function CountUp({
       const elapsed = now - start;
       const progress = Math.min(elapsed / COUNT_MS, 1);
       const eased = easeOutQuart(progress);
-      setDisplay(value * eased);
 
       if (progress < 1) {
+        node.textContent = (value * eased).toFixed(decimals);
         raf = requestAnimationFrame(tick);
       } else {
+        // Settle through React so its tree matches the DOM going forward.
         setDisplay(value);
       }
     };
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isInView, reducedMotion, value]);
+  }, [isInView, reducedMotion, value, decimals]);
 
   return (
     <span
@@ -80,7 +90,7 @@ export function CountUp({
       data-suffix={suffix || undefined}
     >
       {prefix}
-      {display.toFixed(decimals)}
+      <span ref={numberRef}>{display.toFixed(decimals)}</span>
       {suffix}
     </span>
   );

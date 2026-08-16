@@ -12,8 +12,12 @@ export function EntityBlock() {
     <div className="mb-10 border border-hairline bg-[rgba(233,228,216,0.02)] px-6 py-5">
       <p className="mono-label m-0 mb-2 text-paper-faint">ENTITY</p>
       <p className="m-0 text-sm text-paper-dim">{ENTITY.name}</p>
-      <p className="m-0 text-sm text-paper-faint">{ENTITY.registeredOffice}</p>
-      <p className="m-0 text-sm text-paper-faint">{ENTITY.cin}</p>
+      {/* Omitted until real values land — see ENTITY in @/data/site. Publishing
+          "pending legal" inside a legal document is worse than omitting it. */}
+      {ENTITY.registeredOffice && (
+        <p className="m-0 text-sm text-paper-faint">{ENTITY.registeredOffice}</p>
+      )}
+      {ENTITY.cin && <p className="m-0 text-sm text-paper-faint">{ENTITY.cin}</p>}
     </div>
   );
 }

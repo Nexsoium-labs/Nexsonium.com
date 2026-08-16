@@ -9,7 +9,8 @@ interface PricingTierCardProps {
 
 /**
  * A single pricing tier card. P0-1 fix: every feature-list bullet dash is
- * `text-paper-faint` (#56544D), never aurum. Decision D4: the featured
+ * `text-paper-faint-decorative` (#56544D, aria-hidden — tokens.md v1.2 /
+ * ADR-007 a11y split), never aurum. Decision D4: the featured
  * (Compound) card keeps its existing aurum top border + "MOST COMMON"
  * label as ONE accent unit, plus the new platinum .pricing-featured-sweep
  * (scoped pricing-sweep.css, see file header) for motion without a second
@@ -48,9 +49,9 @@ export function PricingTierCard({ tier, delay = 0 }: PricingTierCardProps) {
               </>
             )}
           </p>
-          <h3 className="m-0 mb-3 font-serif text-[30px] font-normal tracking-[-0.01em] text-paper">
+          <h2 className="m-0 mb-3 font-serif text-[30px] font-normal tracking-[-0.01em] text-paper">
             {tier.name}
-          </h3>
+          </h2>
           <p className="m-0 text-sm leading-normal text-paper-dim">{tier.tagline}</p>
         </div>
 
@@ -62,7 +63,7 @@ export function PricingTierCard({ tier, delay = 0 }: PricingTierCardProps) {
         <ul className="m-0 flex flex-1 list-none flex-col gap-3 p-0">
           {tier.features.map((feature) => (
             <li key={feature} className="flex gap-2.5 text-[15px] leading-normal text-paper-dim">
-              <span aria-hidden="true" className="shrink-0 text-paper-faint">
+              <span aria-hidden="true" className="shrink-0 text-paper-faint-decorative">
                 —
               </span>
               {feature}

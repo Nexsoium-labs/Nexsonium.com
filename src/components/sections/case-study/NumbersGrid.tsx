@@ -15,7 +15,16 @@ export function NumbersGrid({ caseStudy }: { caseStudy: CaseStudy }) {
             <span className="text-aurum">03</span> — THE NUMBERS
           </p>
         </Reveal>
-        <div className="grid grid-cols-1 border-l border-t border-hairline sm:grid-cols-2 lg:grid-cols-3">
+        {/* D5 F5: `numbersGrid` is a plain array (unlike the fixed-length
+            `cardMetrics`/`heroMetrics` tuples), so arclight-logistics shipping 2
+            cells instead of 3 was invisible to typecheck and left a dead slot in
+            a hard-coded 3-col grid. Track the count so a 2-cell page fills its
+            row instead of showing an empty cell. */}
+        <div
+          className={`grid grid-cols-1 border-l border-t border-hairline sm:grid-cols-2 ${
+            caseStudy.numbersGrid.length >= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+          }`}
+        >
           {caseStudy.numbersGrid.map((cell, i) => (
             <Reveal key={cell.label} delay={i * 0.07}>
               <div className="h-full border-b border-r border-hairline bg-[rgba(233,228,216,0.02)] px-7 py-11">

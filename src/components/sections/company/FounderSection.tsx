@@ -33,9 +33,12 @@ export function FounderSection() {
             <p className="mono-label m-0 mb-3 text-paper-faint">
               {FOUNDER.role.toUpperCase()}
             </p>
-            <h3 className="m-0 mb-3 font-serif text-h3 font-normal leading-snug">
+            {/* h2, not h3 — section eyebrows are styled labels, not headings, so
+                this sits directly under the page h1 (axe heading-order). Size is
+                carried by `text-h3`, so the tag change is purely semantic. */}
+            <h2 className="m-0 mb-3 font-serif text-h3 font-normal leading-snug">
               {FOUNDER.name}
-            </h3>
+            </h2>
             <p className="m-0 text-sm leading-relaxed text-paper-dim">
               {FOUNDER.bio}
             </p>

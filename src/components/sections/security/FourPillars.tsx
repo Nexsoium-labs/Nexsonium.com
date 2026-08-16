@@ -21,9 +21,12 @@ export function FourPillars() {
                 <p className="mono-label m-0 mb-6 text-paper-faint">
                   {pillar.index}
                 </p>
-                <h3 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
+                {/* h2, not h3 — pillar titles are the first headings under the
+                    page h1 (the eyebrow is a styled label). `text-h3` keeps the
+                    visual size, so this is a semantics-only change. */}
+                <h2 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
                   {pillar.title}
-                </h3>
+                </h2>
                 <p className="m-0 text-sm leading-relaxed text-paper-dim">
                   {pillar.body}
                 </p>

@@ -111,12 +111,24 @@ export const COMPLIANCE_BADGES = [
  * fabricated facts. Update both the moment phase-00's addendum is
  * finalized with real values.
  */
-export const ENTITY = {
+// ⚠️ PRE-LAUNCH BLOCKER — real values required from the user before go-live.
+// These previously held the strings "Registered office address — pending legal…"
+// and "CIN — pending legal (format …)", which rendered verbatim in the footer of
+// EVERY page, on /company, and inside all three /legal documents — i.e. exactly
+// where a diligence-minded buyer looks. Publishing an admission that the legal
+// identity is unfinished is worse than publishing only the entity name, so these
+// are now null and every consumer omits the line until real values land.
+// Populate both, and the footer/company/legal blocks light up automatically.
+// See design/reports/D5-final-audit.md finding F6.
+export const ENTITY: {
+  name: string;
+  registeredOffice: string | null;
+  cin: string | null;
+} = {
   name: "Nexsonium Private Limited",
-  registeredOffice:
-    "Registered office address — pending legal, to be supplied before go-live",
-  cin: "CIN — pending legal (format U74999KA2022PTC000000)",
-} as const;
+  registeredOffice: null,
+  cin: null,
+};
 
 /**
  * Named route-path registry (phase-03). Added here — phase-02 only shipped

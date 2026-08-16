@@ -15,9 +15,9 @@ export function ComparisonTable() {
     >
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
-          <h3 className="m-0 mb-10 font-serif text-[clamp(26px,3vw,32px)] font-normal tracking-[-0.01em]">
+          <h2 className="m-0 mb-10 font-serif text-[clamp(26px,3vw,32px)] font-normal tracking-[-0.01em]">
             Compare tiers.
-          </h3>
+          </h2>
         </Reveal>
 
         <Reveal delay={0.06}>

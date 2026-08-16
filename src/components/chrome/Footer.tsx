@@ -57,8 +57,9 @@ export function Footer() {
 
         <div className="mb-8 border-t border-hairline pt-8 text-small text-paper-faint">
           <p>{ENTITY.name}</p>
-          <p>{ENTITY.registeredOffice}</p>
-          <p>{ENTITY.cin}</p>
+          {/* Omitted until real values land — see ENTITY in @/data/site. */}
+          {ENTITY.registeredOffice && <p>{ENTITY.registeredOffice}</p>}
+          {ENTITY.cin && <p>{ENTITY.cin}</p>}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8">

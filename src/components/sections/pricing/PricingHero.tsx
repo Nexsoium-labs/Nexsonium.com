@@ -31,7 +31,9 @@ export function PricingHero() {
           className="m-0 mb-6 text-balance font-serif text-[clamp(40px,5vw,64px)] font-normal leading-[1.06] tracking-[-0.015em]"
         />
 
-        <Reveal delay={0.08}>
+        {/* Above-the-fold LCP element — immediate (CSS-first-paint) reveal so it
+            paints at FCP, not after hydration (phase-11 Task 9 mobile-LCP margin). */}
+        <Reveal immediate>
           <p className="mx-auto m-0 max-w-[520px] text-[19px] leading-[1.6] text-paper-dim">
             {pricingHero.sub}
           </p>

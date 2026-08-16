@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import bundleAnalyzer from "@next/bundle-analyzer";
+
+// Phase-11: optional bundle treemap, active only when ANALYZE=true (the normal
+// build is unaffected). The deterministic bundle GATE is scripts/bundle-gate.mjs
+// (reads .next/ directly); this wrap just powers the human treemap on failure.
+const withAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -15,4 +21,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withAnalyzer(nextConfig);

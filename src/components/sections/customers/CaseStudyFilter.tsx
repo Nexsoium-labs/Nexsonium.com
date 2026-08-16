@@ -82,9 +82,9 @@ export function CaseStudyFilter() {
                   <p className="mono-label m-0 mb-5 text-paper-faint">
                     {cs.industry} · {cs.company}
                   </p>
-                  <h3 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
+                  <h2 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
                     {cs.title}
-                  </h3>
+                  </h2>
                   <p className="m-0 mb-7 text-[15px] leading-relaxed text-paper-dim">
                     {cs.standfirst}
                   </p>

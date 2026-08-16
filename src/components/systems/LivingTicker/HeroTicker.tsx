@@ -25,8 +25,13 @@ export default function HeroTicker() {
   const { currentEvent } = useTicker();
 
   return (
-    <AnimatePresence>
-      {!docked && (
+    // Reserve the docked ticker's flow height (60px roll + 28px bottom pad = 88px)
+    // so its AnimatePresence unmount on dock can't collapse the hero → zero CLS.
+    // Desktop has no pin here; mobile has no pin at all, so this reservation is the
+    // fix for the hero-collapse shift on both.
+    <div style={{ minHeight: 88 }}>
+      <AnimatePresence>
+        {!docked && (
         <m.div
           key="hero-ticker"
           data-simulation="true"
@@ -115,6 +120,7 @@ export default function HeroTicker() {
           </span>
         </m.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </div>
   );
 }

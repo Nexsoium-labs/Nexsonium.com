@@ -29,9 +29,12 @@ export function MoreEssays({ current }: { current: BlogSlug }) {
                 href={`/blog/${post.slug}`}
                 className="hairline-card block h-full bg-[rgba(233,228,216,0.02)] px-8 py-10 no-underline transition-colors duration-160 hover:bg-[rgba(233,228,216,0.045)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-aurum focus-visible:outline-offset-2"
               >
-                <h3 className="m-0 mb-3 font-serif text-h3 font-normal leading-snug text-paper">
+                {/* h2, not h3 — the "more essays" titles follow the article h1
+                    with no intervening h2, so an h3 skipped a level. `text-h3`
+                    carries the visual size; this is semantics only. */}
+                <h2 className="m-0 mb-3 font-serif text-h3 font-normal leading-snug text-paper">
                   {post.title}
-                </h3>
+                </h2>
                 <p className="m-0 text-sm leading-relaxed text-paper-dim">{post.intro}</p>
               </Link>
             </Reveal>

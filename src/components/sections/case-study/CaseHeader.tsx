@@ -46,7 +46,9 @@ export function CaseHeader({ caseStudy }: { caseStudy: CaseStudy }) {
           </h1>
         </Reveal>
 
-        <Reveal delay={0.14}>
+        {/* Above-the-fold LCP element — immediate (CSS-first-paint) reveal so it
+            paints at FCP, not after hydration (phase-11 Task 9 mobile-LCP fix). */}
+        <Reveal immediate>
           <p className="m-0 text-body-lg leading-relaxed text-paper-dim">
             {caseStudy.standfirst}
           </p>

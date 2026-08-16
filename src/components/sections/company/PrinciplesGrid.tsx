@@ -27,9 +27,11 @@ export function PrinciplesGrid() {
                 <p className="mono-label m-0 mb-6 text-paper-faint">
                   {principle.index}
                 </p>
-                <h3 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
+                {/* h2, not h3 — see FounderSection: these are sibling sections
+                    under the page h1, and `text-h3` carries the visual size. */}
+                <h2 className="m-0 mb-3.5 font-serif text-h3 font-normal leading-snug">
                   {principle.title}
-                </h3>
+                </h2>
                 <p className="m-0 text-sm leading-relaxed text-paper-dim">
                   {principle.body}
                 </p>

@@ -13,7 +13,16 @@
     "crawl": "node scripts/crawl-links.mjs",
     "check-content": "node scripts/check-content.mjs",
     "sitemap-gate": "node scripts/sitemap-route-gate.mjs",
-    "aurum-sweep": "node scripts/aurum-sweep-capture.mjs"
+    "aurum-sweep": "node scripts/aurum-sweep-capture.mjs",
+    "qa:lighthouse": "node scripts/lighthouse-mobile.mjs",
+    "qa:lh-gate": "node scripts/lh-gate.mjs",
+    "qa:bundle": "node scripts/bundle-gate.mjs",
+    "qa:cls": "node scripts/cls-trace.mjs",
+    "qa:a11y": "node scripts/a11y-audit.mjs",
+    "qa:sweep": "node scripts/qa-sweep.mjs",
+    "qa:faint": "node scripts/faint-decorative-gate.mjs",
+    "qa:dev-console": "node scripts/dev-console-gate.mjs",
+    "qa:headings": "node scripts/heading-order-gate.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.6.1",
@@ -30,13 +39,17 @@
     "zod": "3.25.67"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
     "@eslint/eslintrc": "3.3.1",
+    "@next/bundle-analyzer": "^15.3.5",
     "@tailwindcss/postcss": "4.1.11",
     "@types/node": "22.15.30",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
+    "axe-core": "^4.10.2",
     "eslint": "9.30.0",
     "eslint-config-next": "15.3.5",
+    "lighthouse": "^12.6.0",
     "playwright": "1.53.1",
     "tailwindcss": "4.1.11",
     "typescript": "5.8.3"

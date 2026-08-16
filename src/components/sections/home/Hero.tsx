@@ -9,7 +9,9 @@
 // LCP discipline (risk 5): the H1 is deliberately NOT the RevealLines primitive.
 // It uses explicit 2-line spans + a pure-CSS keyframe reveal so it paints on
 // first paint without waiting for hydration, with reserved line-box heights (no
-// CLS). Sub-line / CTAs / trust sit BELOW the LCP element, so their JS-driven
+// CLS). The sub-line is the measured mobile LCP element, so it too uses the
+// pure-CSS first-paint reveal (globals.css .reveal-immediate) rather than a
+// JS/hydration-gated m.* reveal. CTAs / trust sit BELOW it, so their JS-driven
 // m.* reveals are fine. ParticleField + InkFluidLayer mount only after
 // requestIdleCallback so they never compete with hydration/LCP.
 //
@@ -153,10 +155,10 @@ export default function Hero() {
             </span>
           </h1>
 
-          <m.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.14 }}
+          {/* Mobile LCP element — pure-CSS first-paint reveal (see globals.css
+              .reveal-immediate), not a JS-gated m.* reveal, so it paints at FCP. */}
+          <p
+            className="reveal-immediate"
             style={{
               margin: "0 0 44px",
               maxWidth: 520,
@@ -167,7 +169,7 @@ export default function Hero() {
             }}
           >
             {HERO_COPY.subLine}
-          </m.p>
+          </p>
 
           <m.div
             initial={{ opacity: 0, y: 24 }}
@@ -334,7 +336,7 @@ function HeroElementTile() {
           fontFamily="var(--font-mono)"
           fontSize={9}
           letterSpacing="1.5"
-          fill="#56544D"
+          fill="#88827A"
         >
           284.07
         </text>
@@ -366,7 +368,7 @@ function HeroElementTile() {
           fontFamily="var(--font-mono)"
           fontSize={6.5}
           letterSpacing="1.5"
-          fill="#56544D"
+          fill="#88827A"
         >
           AUTONOMOUS OPERATIONS
         </text>

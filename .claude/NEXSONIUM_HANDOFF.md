@@ -1,95 +1,53 @@
 # NEXSONIUM — Session Handoff (Rule 5)
 
-Written 2026-07-09, mid phase-00 execution. This is a memory dump for future-you, not a status summary. Read it fully before touching any file.
+Updated mid-**phase-11 (perf + QA)**. Phase-10 committed (`9bb5ea4`); **phase-11 is IN PROGRESS and UNCOMMITTED — all fixes are on disk, `next build` is green, most gates verified.** Memory dump for future-you — read fully.
 
 ---
 
 ## Project & goal
-- **Project:** NEXSONIUM — a billion-dollar-grade B2B AI SaaS marketing website ("Nx, the element of autonomous operations"; legal entity **Nexsonium Private Limited**). Repo: `C:\Users\BHARATH ANTONY\Documents\NEXSONIUM\COMPANY WEBSITE` (git initialized, branch `main`, **nothing committed yet**).
-- **Goal:** Port the LOCKED Claude Design export (`export/`, 13 HTML pages + `tokens.md` v1.1 + `copy.md` v1.1 + `believability-audit-v2.md`) into a componentized, animated **Next.js 15** site that EXCEEDS the static export — premium hovers, canvas particles, a desktop-only WebGL hero shader, GSAP scroll-film, Framer Motion — while holding **Lighthouse ≥90 mobile**. `export/` is IMMUTABLE reference; every page phase screenshot-compares against baselines extracted from it.
-- **Master plan (approved):** `C:\Users\BHARATH ANTONY\.claude\plans\nexsonium-billion-dollar-rippling-curry.md`. Read its **"Cross-plan integration contract"** section — it's law.
+- **NEXSONIUM** — billion-dollar-grade B2B AI SaaS marketing site. Repo: `C:\Users\BHARATH ANTONY\Documents\NEXSONIUM\COMPANY WEBSITE` (git, branch `main`).
+- Master plan: `C:\Users\BHARATH ANTONY\.claude\plans\nexsonium-billion-dollar-rippling-curry.md`. Phase plans in `plans/phase-00..12.md`.
+- Phases 00–10 committed. **Phase-11 = final QA before deploy (phase-12, deferred to user).**
 
-## Current state (one line)
-All **13 phase plans authored + integration-audited** (in `COMPANY WEBSITE\plans\`); **phase-00 is executing right now** in a background agent — scaffold + build gate + design/ DONE and verified correct; extraction baselines + copy-v1.2 addendum still rendering; **phase-00 NOT yet committed**.
+## Commits
+`9bb5ea4` = phase-10 (last commit). **Phase-11 is NOT committed yet** — everything below is uncommitted working-tree changes.
 
-## Execution model (STANDING RULE — boss/labour)
-- **Fable (me) = boss:** author/review plans, dispatch workers, review diffs, run verification, **make ALL git commits/tags**. Workers NEVER run git.
-- **Sonnet 5 = default labour**; **Opus 4.8 = heavy labour** (WebGL shader, ScrollFilm, DashboardInGlass, ScenarioDemo, perf pass). Single-language specialist agents now available (`typescript-pro`, `css-pro`, `html-pro`, etc.) — route execution tasks to them where they fit (e.g. `css-pro` for globals.css/Tailwind, `typescript-pro` for strict components), still under boss/labour.
-- Model IDs: `claude-sonnet-5`, `claude-opus-4-8`.
-- Dispatch resilience: authors/executors must build long files INCREMENTALLY (Write header, then Edit-append) — several agents stalled mid-stream this session on single giant final writes. Keep concurrency ≤3–4, not 10.
+## PHASE-11 GATE STATUS (7 gates from plans/phase-11-perf-qa.md)
+1. **Bundle** ✅ PASS — Home 163.9 KB gz first-load; gsap 0 in first-load (ADR-002), three/R3F 0 in first-load (ADR-001). `npm run qa:bundle`.
+2. **Lighthouse mobile ≥90** ✅ PASS (re-verified) — `/` 91, `/platform` 99, `/pricing` 95, `/customers/castellan-energy` 97 (all ≥90 perf AND a11y). `npm run qa:lighthouse && npm run qa:lh-gate`.
+3. **CLS <0.1** ✅ FIXED — Home was **1.14 desktop / 0.11 mobile** (a REAL bug, wheel-scroll-confirmed 1.9); now **0.008 / 0.0016**. `npm run qa:cls`.
+4. **check-content believability** ✅ re-verified PASS after the CountUp change (52/52 claims, 0 straight quotes).
+5. **axe/keyboard** ⏳ **fixes APPLIED + BUILT, but a11y NOT re-run yet** (this is the EXACT next step). Two real fails were found and fixed (below).
+6. **24-route sweep** ⧗ NOT run — `npm run qa:sweep` (96 PNGs + zero-console-error gate). MEMORY-HEAVY.
+7. **D5 believability audit** ⧗ NOT done — `design/reports/D5-final-audit.md` template exists in the plan; delegate to a Sonnet worker to view the 96 sweep PNGs + fill/rank.
+- **Safari/iOS (Task 8)** ⏸ DEFERRED TO USER — Windows env can't run Safari/iOS. Checklist authored at `design/reports/safari-ios-checklist.md` (marked deferred).
 
-## Files touched this session
+## FIXES ON DISK (uncommitted) — what changed and why
+**Setup (boss):** installed QA devdeps (`@axe-core/playwright`, `axe-core`, `@next/bundle-analyzer`, `lighthouse` → package-lock changed); added `qa:*` + `qa:faint` scripts to `package.json`; wrapped `next.config.ts` with bundle-analyzer (ANALYZE-gated); phase-11 `.gitignore` block (lighthouse/a11y JSON + cls.json; `design/reports/qa/` whole tree already ignored).
+**QA harness scripts (all NEW, verbatim from the plan):** `scripts/_qa-helpers.mjs`, `lighthouse-mobile.mjs` (+ boss EPERM-tolerance fix — see gotcha), `lh-gate.mjs`, `bundle-gate.mjs`, `cls-trace.mjs`, `a11y-audit.mjs`, `qa-sweep.mjs`.
+**PERF fixes (Lighthouse — Home 86→95+, castellan 72→97+):** `globals.css` `.reveal-immediate` (opacity:1 so LCP paints at FCP, transform-only slide, reduced-motion fallback); `Reveal.tsx` `immediate` prop; `Hero.tsx`/`CaseHeader.tsx`/`PricingHero.tsx` above-fold LCP text → immediate; `CountUp.tsx` writes rAF frames to a child DOM ref instead of setState (~84 renders→2, killed castellan TBT). data-count/final/reduced-motion/SSR all preserved.
+**CLS fix (Home 1.14→0.008):** `scroll-film-gsap.ts` removed `pin:stage`+`pinSpacing:false`, now GSAP scrub-only; `ScrollFilm.tsx` root `height:400vh` + stage `position:sticky;top:0` (CSS holds the stage — zero-CLS); `HeroTicker.tsx` wraps AnimatePresence in `minHeight:88` (ticker dock-unmount was collapsing the hero — mobile shift).
+**A11y token split (WCAG color-contrast — ADR-007, user-directed):** `--paper-faint` #56544D failed 2.65:1. Split in `globals.css` into `--color-faint-text` = **#88827A** (compliant ~4.87–5.29:1, worker upgraded from the suggested #807D75 which failed the composited card fill) for text + `--color-paper-faint-decorative` #56544D for aria-hidden decorative marks. `text-paper-faint` now resolves compliant → 44 components auto-fixed. Inline `PAPER_FAINT` consts split in `ScrollFilm.tsx`/`DashboardInGlass.tsx` (glyph markers → aria-hidden decorative). `PricingTierCard.tsx` dash → decorative class. `og-template.tsx`/`Hero.tsx` tile text → #88827A. New static gate `scripts/faint-decorative-gate.mjs` + `qa:faint` (PASS, self-tested). `design/tokens.md` v1.2 + `design/decisions/ADR-007-token-a11y-amendment.md`.
+**A11y focus-ring fix (boss):** `IntegrationsGrid.tsx` — removed inline `outline:"none"` from the `.nx-conn` connector tiles so the global aurum `:focus-visible` ring shows (they were the early tab stops on /platform with no focus indicator → axe custom firstFocusRing check failed).
 
-### Plans authored (all 13 — in `COMPANY WEBSITE\plans\`)
-`phase-00-foundation.md` · `phase-01-tokens-motion-core.md` · `phase-02-chrome-skeletons.md` · `phase-03-home-hero.md` · `phase-04-home-film-dashboard.md` · `phase-05-home-proof-cta.md` · `phase-06-platform.md` · `phase-07-pricing-demo.md` · `phase-08-solutions-customers.md` · `phase-09-editorial-pages.md` · `phase-10-credibility-infra.md` · `phase-11-perf-qa.md` · `phase-12-deploy.md` (deferred). Each is executor-ready (exact paths, full code, verification, boss-commit stop).
+## ⚠️ GOTCHAS (cost real time — reuse)
+- **MEMORY PRESSURE is the #1 hazard.** Machine ~2.1–3.2 GB free of 15.6 (rest = user's Docker/WSL `vmmemWSL` 864MB, Edge webview 461MB, etc.). **Two Opus workers STALLED** running Chrome-based gates under <2.3 GB free — I had to `TaskStop` one (its fix was already done+correct). RULES: run ONE heavy thing at a time; do NOT run a parallel Opus worker while running Chrome gates; the **sweep (96 screenshots) is the heaviest** — kill leaked chromium + confirm ≥~3 GB free first, and **ask the user to free RAM (close WSL/Docker + Edge webview) if it stalls.** Lighthouse noise: a transient swap tanked `/platform` to 86 then it recovered to 99 — use **`/platform` as the control**: if the untouched control drops, it's memory noise, re-run.
+- **Lighthouse runner EPERM (fixed, keep):** `lighthouse-mobile.mjs` now tolerates a benign Windows chrome-launcher `rmSync` EPERM crash that fires AFTER the report is written (checks the JSON parses with a perf category, else re-throws). Don't "fix" it away.
+- **Masked exit code:** `npm run X > log 2>&1; echo exit $?` reports the ECHO's exit (0), not X's. Grep the gate's own PASS/FAIL line or use a `REAL_EXIT=$?` written INTO the log.
+- **Kill servers via `taskkill //F //T //PID <pid>`** — Windows `server.kill()`/Ctrl-C orphans the `next start` grandchild; a stale server serves the OLD build → false gate readings. Always confirm the port is free before rebuilding.
+- **reduced-motion capture** (`newContext({reducedMotion:"reduce"})`) settles CountUps AND disables the WebGL shader (no headless peg) — the standard QA capture technique.
 
-### Master plan (in `~/.claude/plans/`)
-`nexsonium-billion-dollar-rippling-curry.md` — added the "Plan-review corrections", "Round 2 corrections", and the **"Cross-plan integration contract (verified 2026-07-09)"** sections.
+## EXACT NEXT STEPS (resume here)
+1. **Start server:** `npx next start -p 3000` (background), poll `curl localhost:3000/` → 200.
+2. **Re-run a11y:** `npm run qa:a11y`. EXPECT: 0 serious/critical (color-contrast fixed by #88827A), and the `/platform` focus-ring now found (aurum on `.nx-conn`). If a residual serious/critical appears, fix minimally + re-run. (Moderate/minor warnings heading-order/landmark-one-main/region are NON-blocking — the gate only hard-fails on serious/critical + structural; log them for polish, don't block.)
+3. **Run the sweep:** kill leaked chromium + check free RAM (≥~3 GB; ask user to free if not) → `npm run qa:sweep`. Triage any console error (fix root cause, never whitelist). Confirm 96 PNGs in `design/reports/qa/`.
+4. **D5 audit:** delegate to a Sonnet worker — view the 96 sweep PNGs, fill `design/reports/D5-final-audit.md` (template in plan Task 7), rank P0/P1/P2, confirm the 4 audit-v2 P0s held. Fix P0s.
+5. **DELETE temp probes before commit:** `scripts/_cls-why.mjs`, `scripts/_focus-why.mjs`, `_clsfix-shot-tmp.mjs` (repo root). (design/reports/qa/*.png are gitignored.)
+6. **Boss commit phase-11:** `git add -A`; verify `git status` (QA scripts + the .md reports staged; qa/*.png + lighthouse/a11y JSON NOT staged; temp probes deleted); commit (message per plan Task 10). **Co-author line: `Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>`** (NOT the plan's Fable line).
+7. Update this handoff + memory `nexsonium-website.md`. Then **phase-12 (deploy) is DEFERRED to the user's "go live".**
 
-### Plan-correctness audit — 9 cross-plan bugs FIXED IN THE PLANS (do NOT reintroduce)
-1. **phase-06** 106 bare `var(--paper)` colour vars → fixed by adding a `:root` bare-alias block in **phase-01** globals.css (both `var(--paper)` and `var(--color-paper)` now valid).
-2. **phase-04/01** `useLenis` import vs `useLenisInstance` export → added `export const useLenis = useLenisInstance` alias in phase-01.
-3. **phase-06** `AtmosphereGlow` prop `tone` → `variant`.
-4. **phase-06** `AtmosphereGlow` path `components/motion/` → `components/chrome/`.
-5. **phase-00** `.env.example` `NEXT_PUBLIC_SUPABASE_URL` → `SUPABASE_URL` (server-only).
-6. **phase-05** `<RevealLines lines={1}><blockquote>` (invalid) → `<Reveal>`.
-7. **phase-05** `<RevealLines lines={1}><h2>…<em>italic</em>…</h2>` (invalid) → `<Reveal>`.
-8. **phase-05** `GrainOverlay` import path `systems/` → `chrome/`.
-9. **phase-05** `GrainOverlay opacity={…}` (prop didn't exist) → parameterized phase-01 `GrainOverlay` to accept `{ opacity?, className? }` (defaults preserve the fixed global overlay).
-Plus locked the **ticker shape**: phase-02 `useTicker()` returns an OBJECT `{ currentEvent, index }` — phase-03's consumers must destructure `currentEvent` (it was written expecting a bare string; tsc will catch it).
+## Execution model + user prefs
+Boss/labour: Fable = boss (review/verify/**commit**), Sonnet default, Opus for high-blast-radius (perf/CLS/believability). Workers NEVER git. User reviews line-by-line, owns locked-design decisions (approved the token split, whitepaper gating, believability model — ask, don't guess on locked design/tokens). Windows+PowerShell; repo path HAS A SPACE — double-quote. Recurring code adaptations: `motion.*`→`m.*` (but DashboardInGlass imports `motion` directly and works — leave it), `EASE as const`, `noUncheckedIndexedAccess` → `!`.
 
-### Locked integration contract (every phase uses these EXACT names)
-- Colour vars: `var(--color-paper)` OR bare `var(--paper)` both valid. Fonts: `--font-serif`/`--font-sans`/`--font-mono`. Ease: `--ease-signature`.
-- `useLenis` (=`useLenisInstance`) from `@/lib/motion/lenis`.
-- `AtmosphereGlow` at `@/components/chrome/AtmosphereGlow`, prop `variant?: 'warm'|'cool'` + `drift?`. `GrainOverlay` at `@/components/chrome/GrainOverlay`, `{ opacity?, className? }`.
-- Motion primitives at `@/components/motion/{Reveal,RevealLines,Stagger,CountUp,DrawSVG,Heartbeat}`. **`RevealLines` is TEXT-ONLY** (`text: string`, `as?: h1|h2|h3|p`) — NO children, NO inline `<em>`; italic/rich headlines use `Reveal`. `usePrefersReducedMotion` from `@/lib/motion/reduced-motion`; `EASE`/`DUR` from `@/lib/motion/constants`.
-- Ticker at `@/components/systems/LivingTicker/` exports `TickerProvider`, `useTicker()`→`{currentEvent,index}`, `NavTicker`; phase-03 adds `HeroTicker`+`useTickerDock`.
-- LOCKED slugs (in `design/linkmap.md`): blog `the-audit-is-the-product`/`why-we-bill-on-runs-not-seats`/`the-60-ceiling`; solutions `finance|healthcare|energy|logistics|insurance`; cases `castellan-energy|marren-health|arclight-logistics`; legal `privacy|terms|dpa`. 24 routes total (23 content + 404).
-
-### phase-00 EXECUTED artifacts (verified CORRECT)
-- `git init -b main` done (boss). Scaffold: `package.json` (pins exact), `tsconfig.json` (strict + noUncheckedIndexedAccess), `next.config.ts` (ignoreBuildErrors:false, eslint ignoreDuringBuilds:true phase-00-only), `postcss.config.mjs`, `eslint.config.mjs`, `src/app/{layout.tsx,page.tsx,globals.css}` (canary @theme).
-- **BUILD GATE PASSED** — `npm install` + `npm run build` succeeded on the spaced path (`.next/` + `next-env.d.ts` exist); the passing build proves TS-strict passed (ignoreBuildErrors:false).
-- `design/` populated: `tokens.md`/`copy.md`/`believability-audit-v2.md` (byte-identical to export, sha1-verified), `linkmap.md` (24 routes correct), `decisions/ADR-001..004.md`.
-- `scripts/extract-export.mjs` + `scripts/extract-tab-bodies.mjs` authored. `.env.example` (SUPABASE_URL, my fix landed). `.gitignore` (PNG baselines NOT ignored — correct).
-
-### phase-00 STILL PENDING (executor rendering as of handoff)
-- `design/reference/<slug>/{dom.html,desktop.png,mobile.png}` — target **13 dom.html + 26 png** (was 0 at last check; Chromium install had just finished, rendering imminent).
-- `design/copy-v1.2-addendum.md` — verbatim legal (privacy/terms/dpa) + blog bodies + entity block with `«REGISTERED OFFICE»`/`«CIN»` placeholders + LEDGER-DELTA + DECISION LOG.
-- `README.md` (Task 12).
-
-### Memory (in `~/.claude/projects/.../memory/`)
-Created `nexsonium-website.md`; updated `MEMORY.md` (Projects) and `feedback-lean-orchestration-plan-review.md` (added plan-review error classes).
-
-## EXACT NEXT STEP (literal)
-1. Check whether the phase-00 executor finished the extraction:
-   ```bash
-   cd "C:/Users/BHARATH ANTONY/Documents/NEXSONIUM/COMPANY WEBSITE"
-   echo "dom:$(find design/reference -name dom.html | wc -l)/13 png:$(find design/reference -name '*.png' | wc -l)/26 addendum:$([ -f design/copy-v1.2-addendum.md ] && echo yes || echo no)"
-   ```
-2. **If extraction did NOT finish** (executor stalled — it stalled a few times this session): run it yourself (boss verification action, scripts already exist):
-   ```bash
-   cd "C:/Users/BHARATH ANTONY/Documents/NEXSONIUM/COMPANY WEBSITE"
-   npm run extract          # → 13 dom.html + 26 png
-   npm run extract:bodies   # → design/reference/{legal,blog-post}/*.txt
-   ```
-   Then author `design/copy-v1.2-addendum.md` per `plans/phase-00-foundation.md` Task 11 (PASTE the verbatim `.txt` bodies; keep `«…»` placeholders; fill LEDGER-DELTA + DECISION LOG). R2-2/R2-3 pre-analysis expects all 3 blog + all 3 legal bodies EXTRACT VERBATIM (no authoring).
-3. **Boss verify** exit criteria: `npm run build` green; `dom.html:13 png:26`; addendum + linkmap + 4 ADRs present.
-4. **Boss commit** phase-00 (workers never git):
-   ```bash
-   git add -A && git status   # confirm design/reference/*.png ARE staged; node_modules/.next NOT
-   git commit -m "Phase-00: foundation — repo, Next 15 scaffold, design baseline"
-   ```
-   (End commit messages with the Co-Authored-By trailer.)
-5. **Then execute phase-01** per `plans/phase-01-tokens-motion-core.md` (tokens @theme + fonts + motion primitives + /styleguide). Dispatch labour (Sonnet, or `css-pro` for globals.css). Verify build + font-fidelity screenshot, boss commit.
-6. Continue phases 02→11 in order (06–09 depend only on 02, parallelizable). phase-12 (Vercel deploy) is DEFERRED until user says "go live".
-
-## Risks / open items
-- **Extraction stall:** the phase-00 executor showed 0 captures across 3 checks (was the slow Chromium install; process was alive). If a fresh check still shows 0 and no live node process, complete extraction manually per step 2.
-- **Content to supply before go-live (NOT build blockers):** real registered-office address + CIN for the legal entity block; a backing asset for Security's `/whitepaper.pdf` CTA (phase-09 flagged it; phase-10 link-crawl enforces it); several strings flagged `v1.2-addendum-pending` across pages (platform H2s, /solutions index copy, company founder/investor, customers/blog index copy) — promote to copy.md addendum; phase-10 patches 6 NUMBERS-LEDGER gaps into copy.md (SOC-2 "2", ISO-27001, 2022, 2026, 284.07, 39).
-- **User checkpoints that need the user:** (a) **phase-03 hero screenshots** — present 1440px + 375px for sign-off ("first viewport where best-in-the-world gets tested"); (b) **phase-07 Supabase credentials** (live `demo_requests` + insert-only RLS).
-
-## User preferences observed (this session)
-- Reviews line-by-line across rounds; catches internal contradictions, missing content sources, shell-syntax errors (PowerShell curly-string escaping), inexact commands. Welcomes and expects rigorous plan review.
-- Wants correctness verified, not assumed ("check the plans/foundation are correct"). Wants the boss/labour split honored (Fable orders/reviews/commits; Sonnet/Opus do labour).
-- Windows, PowerShell primary; repo path CONTAINS A SPACE ("COMPANY WEBSITE") — always double-quote paths.
-```
+## Deferred — needs the USER
+Safari/iOS device pass; live Supabase creds (then apply migrations 0001→0002); real whitepaper PDF (post-launch, ADR-005); real registered-office/CIN; the `12,400` Sovereign-Re copy↔site drift (KEPT copy-only per user default — documented in copy.md `claims-not-surfaced`); phase-12 Vercel deploy.

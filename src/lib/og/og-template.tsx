@@ -20,7 +20,11 @@ const COLOR = {
   ink0: "#070709",
   hairlineStrong: "rgba(232,226,214,0.14)",
   paper: "#E9E4D8",
-  paperFaint: "#56544D",
+  // tokens.md v1.2 / ADR-007 — compliant informational-text value (was
+  // #56544D, 2.65:1). Not reachable by axe (rasterized OG image, not page
+  // DOM) but migrated for consistency — this renders real text ("NEXSONIUM
+  // · AUTONOMOUS OPERATIONS").
+  paperFaint: "#88827A",
   aurum: "#C9A961",
   aurumGlow: "rgba(201,169,97,0.14)",
 } as const;

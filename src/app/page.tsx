@@ -22,7 +22,10 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
+    // Bare <main> landmark (a11y: landmark-one-main / region). Intentionally no
+    // overflow/transform utilities here — those would establish a scroll/containing
+    // block and break ScrollFilmMount's position:sticky stage below.
+    <main>
       <Hero />
       <LogoWall />
 
@@ -38,6 +41,6 @@ export default function HomePage() {
       <ProofMetrics />
       <SecurityStrip />
       <ClosingCTA />
-    </>
+    </main>
   );
 }

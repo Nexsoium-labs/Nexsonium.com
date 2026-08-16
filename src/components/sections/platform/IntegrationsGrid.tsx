@@ -50,7 +50,7 @@ export function IntegrationsGrid() {
           <>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 1, background: "var(--hairline)", border: "1px solid var(--hairline)" }}>
               {filtered.map((c) => (
-                <div key={c.name} className="nx-conn" tabIndex={0} style={{ position: "relative", background: "var(--ink-0)", padding: "24px 20px", minHeight: 96, display: "flex", flexDirection: "column", justifyContent: "space-between", outline: "none" }}>
+                <div key={c.name} className="nx-conn" tabIndex={0} style={{ position: "relative", background: "var(--ink-0)", padding: "24px 20px", minHeight: 96, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <span style={{ width: 30, height: 30, display: "inline-flex", alignItems: "center", justifyContent: "center", border: "1px solid var(--hairline-strong)" }}><Mark name={c.name} /></span>
                   </div>

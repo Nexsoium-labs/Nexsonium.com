@@ -2,14 +2,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, type Transition } from "motion/react";
+import { m, useReducedMotion, type Transition } from "motion/react";
 import { useScrollFilm } from "@/lib/motion/scroll-film-gsap";
 
 // ── tokens (verbatim from design/tokens.md v1.1) ───────────────────────────────
 const INK_0 = "#070709";
 const PAPER = "#E9E4D8";
 const PAPER_DIM = "#8D8A80";
-const PAPER_FAINT = "#56544D";
+// tokens.md v1.2 / ADR-007 — a11y split: FAINT_TEXT (#88827A, >=4.5:1 on ink)
+// for informational text; PAPER_FAINT_DECORATIVE (original #56544D, 2.65:1)
+// only for non-text marks, always paired with aria-hidden.
+const FAINT_TEXT = "#88827A";
+const PAPER_FAINT_DECORATIVE = "#56544D";
 const AURUM = "#C9A961";
 const SIGNAL = "#46C288";
 const HAIRLINE = "rgba(232,226,214,0.08)";
@@ -115,7 +119,7 @@ function ChapterScene({
           <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.2em", color: PAPER_DIM }}>
             AGENT NX-114
           </span>
-          <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.2em", color: PAPER_FAINT }}>
+          <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.2em", color: FAINT_TEXT }}>
             {chapter.index} · {chapter.label}
           </span>
         </div>
@@ -137,7 +141,12 @@ function ChapterScene({
                   gap: 8,
                 }}
               >
-                <span style={{ color: isVerified ? SIGNAL : PAPER_FAINT }}>{isVerified ? "✓" : "›"}</span>
+                {/* decorative bullet glyph (✓/›), redundant with the line text
+                    itself and the row's own color state — aria-hidden per
+                    ADR-007 so it can keep the darker decorative token. */}
+                <span aria-hidden="true" style={{ color: isVerified ? SIGNAL : PAPER_FAINT_DECORATIVE }}>
+                  {isVerified ? "✓" : "›"}
+                </span>
                 {line}
               </li>
             );
@@ -221,7 +230,7 @@ function ThreadSchematic({
       {draw === "static" ? (
         <path d={chapter.threadPath} {...common} />
       ) : draw === "inview" ? (
-        <motion.path
+        <m.path
           d={chapter.threadPath}
           {...common}
           initial={undrawn}
@@ -250,7 +259,7 @@ function ActivePath({
   transition: Transition;
 }) {
   return (
-    <motion.path
+    <m.path
       d={d}
       {...common}
       variants={{ on: { pathLength: 1, opacity: 1 }, off: { pathLength: 0, opacity: 0.25 } }}
@@ -316,7 +325,7 @@ export default function ScrollFilm() {
             fontFamily: MONO,
             fontSize: 11,
             letterSpacing: "0.2em",
-            color: i === activeIndex ? PAPER : PAPER_FAINT,
+            color: i === activeIndex ? PAPER : FAINT_TEXT,
             borderTop: `1px solid ${i === activeIndex ? HAIRLINE_STRONG : HAIRLINE}`,
             paddingTop: 8,
             flex: "0 0 auto",
@@ -360,7 +369,7 @@ export default function ScrollFilm() {
         {Header}
         <div style={{ maxWidth: 1200, margin: "40px auto 0", padding: "0 32px", display: "grid", gap: 64 }}>
           {CHAPTERS.map((c) => (
-            <motion.div
+            <m.div
               key={c.index}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -368,7 +377,7 @@ export default function ScrollFilm() {
               transition={{ duration: 0.6, ease: EASE }}
             >
               <ChapterScene chapter={c} draw="inview" />
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>
@@ -378,12 +387,15 @@ export default function ScrollFilm() {
   // ── FILM (desktop ≥768px, motion allowed): pinned scrub ──────────────────────
   return (
     <section aria-label="How Nx runs a task" data-simulation="true" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
-      {/* Pre-sized wrapper supplies the 400vh scroll length. pinSpacing:false means
-          GSAP injects NO spacer → zero CLS (risk 8). */}
-      <div ref={rootRef} style={{ position: "relative", minHeight: "400vh" }}>
+      {/* Pre-sized wrapper supplies the 400vh scroll length. The stage is held by
+          CSS position:sticky (below), NOT a GSAP pin — sticky reserves its own
+          flow space so the stage can never pin/unpin-jump → zero CLS (risk 8). */}
+      <div ref={rootRef} style={{ position: "relative", height: "400vh" }}>
         <div
           ref={stageRef}
           style={{
+            position: "sticky",
+            top: 0,
             height: "100vh",
             display: "flex",
             flexDirection: "column",
@@ -395,7 +407,7 @@ export default function ScrollFilm() {
           <div style={{ paddingTop: 40 }}>{Header}</div>
           <div style={{ position: "relative", flex: 1, maxWidth: 1200, width: "100%", margin: "0 auto", padding: "0 32px" }}>
             {CHAPTERS.map((c, i) => (
-              <motion.div
+              <m.div
                 key={c.index}
                 ref={(el) => {
                   chapterRefs.current[i] = el;
@@ -414,7 +426,7 @@ export default function ScrollFilm() {
                 <div style={{ width: "100%" }}>
                   <ChapterScene chapter={c} draw="active" active={i === activeIndex} />
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
           <div style={{ maxWidth: 1200, width: "100%", margin: "0 auto", padding: "24px 32px 40px" }}>{Rail}</div>

@@ -15,7 +15,7 @@ export default function DemoPage() {
     // with no exported token) — per the plan's own contingency, this drops
     // the calc() and uses min-h-screen instead; an exact fold-to-fold
     // height isn't load-bearing since the split screen scrolls normally.
-    <section
+    <main
       data-screen-label="Demo"
       className="relative grid min-h-screen grid-cols-1 bg-ink-0 text-paper lg:grid-cols-2"
     >
@@ -29,6 +29,6 @@ export default function DemoPage() {
       <div className="relative bg-ink-1">
         <DemoForm />
       </div>
-    </section>
+    </main>
   );
 }
